@@ -47,8 +47,8 @@ export const FIGURE_COLORS = {
 
 const C = FIGURE_COLORS;
 
-type Side = 1 | -1;
-type Limbs = {
+export type Side = 1 | -1;
+export type Limbs = {
   hip: Vec3;
   knee: Vec3;
   ankle: Vec3;
@@ -63,7 +63,7 @@ type Limbs = {
   armW: number;
   foreDir: Vec3;
 };
-type Skeleton = {
+export type Skeleton = {
   P: Vec3; // centro do quadril (raiz)
   up: Vec3; // eixo do tronco
   fwd: Vec3; // frente da parte de cima (tórax)
@@ -148,7 +148,7 @@ const CAMERA: Record<FigureView, Vec3> = {
 };
 
 /** Esqueleto já posicionado pela âncora (para ferramentas de criação de poses). */
-export function placedSkeleton(p: Pose) {
+export function placedSkeleton(p: Pose): Skeleton {
   const first = skeleton(p, [0, 0, 0]);
   const a = anchorPoint(first, p.an);
   return skeleton(p, [p.an.x - a[0], p.an.y - a[1], 0]);

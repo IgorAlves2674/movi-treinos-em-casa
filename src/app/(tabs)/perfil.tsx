@@ -76,6 +76,7 @@ export default function ProfileScreen() {
           <T variant="overline" color={colors.textSecondary}>
             {s.devTitle}
           </T>
+          <SecondaryButton label={strings.dev.figure3d} onPress={() => router.push('/boneco-3d')} />
           <SecondaryButton label={strings.dev.figureDemo} onPress={() => router.push('/boneco-teste')} />
           <SecondaryButton label={strings.dev.resetOnboarding} onPress={() => void resetProfileForTesting(db)} />
           <DevSyncPanel />
