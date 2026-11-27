@@ -14,7 +14,7 @@ import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { migrateDbIfNeeded } from '@/db/migrations';
-import { AuthProvider } from '@/sync/AuthProvider';
+import { AuthProvider, useAuth } from '@/sync/AuthProvider';
 import { SyncProvider } from '@/sync/SyncProvider';
 import { colors, fonts } from '@/theme';
 
@@ -41,24 +41,53 @@ export default function RootLayout() {
         <AuthProvider>
           <SyncProvider>
             <StatusBar style="dark" />
-            <Stack
-              screenOptions={{
-                headerStyle: { backgroundColor: colors.background },
-                headerTintColor: colors.text,
-                headerTitleStyle: { fontFamily: fonts.semibold },
-                headerShadowVisible: false,
-                headerBackButtonDisplayMode: 'minimal',
-                contentStyle: { backgroundColor: colors.background },
-              }}
-            >
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-              <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
-              <Stack.Screen name="player" options={{ headerShown: false, gestureEnabled: false }} />
-              <Stack.Screen name="fim-treino" options={{ headerShown: false, gestureEnabled: false }} />
-            </Stack>
+            <AppStack />
           </SyncProvider>
         </AuthProvider>
       </SQLiteProvider>
     </SafeAreaProvider>
+  );
+}
+
+/**
+ * Telas do app. Sem login, só a tela de login fica disponível; com login, o app
+ * inteiro (rotas protegidas do Expo Router). Sem Supabase configurado
+ * (desenvolvimento offline), o app abre direto.
+ */
+function AppStack() {
+  const { status } = useAuth();
+  if (status === 'loading') return null;
+  const signedIn = status === 'signed_in' || status === 'disabled';
+  return (
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: colors.background },
+        headerTintColor: colors.text,
+        headerTitleStyle: { fontFamily: fonts.semibold },
+        headerShadowVisible: false,
+        headerBackButtonDisplayMode: 'minimal',
+        contentStyle: { backgroundColor: colors.background },
+      }}
+    >
+      <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
+        <Stack.Screen name="player" options={{ headerShown: false, gestureEnabled: false }} />
+        <Stack.Screen name="fim-treino" options={{ headerShown: false, gestureEnabled: false }} />
+        <Stack.Screen name="treino" />
+        <Stack.Screen name="registrar-peso" />
+        <Stack.Screen name="teste-mensal" />
+        <Stack.Screen name="editar-perfil" />
+        <Stack.Screen name="biblioteca" />
+        <Stack.Screen name="configuracoes" />
+        <Stack.Screen name="ajuda" />
+        <Stack.Screen name="termos" />
+        <Stack.Screen name="boneco-teste" />
+        <Stack.Screen name="boneco-3d" />
+      </Stack.Protected>
+      <Stack.Protected guard={!signedIn}>
+        <Stack.Screen name="login" options={{ headerShown: false }} />
+      </Stack.Protected>
+    </Stack>
   );
 }

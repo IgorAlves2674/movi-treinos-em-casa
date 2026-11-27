@@ -14,20 +14,17 @@ npm run check:content   # confere o banco de exercícios (campos, variações, b
 npm run check:generator # gera milhares de treinos e confere as regras (equipamento, restrições, tempo)
 ```
 
-## Configurar o Supabase (login anônimo + sincronização)
+## Configurar o Supabase (login + sincronização)
 
-Sem configurar, o app funciona só com os dados no celular (offline).
+Sem configurar, o app funciona só com os dados no celular (offline) e sem login.
 
 1. Crie um projeto em supabase.com.
-2. **Authentication → Sign In / Providers → Allow anonymous sign-ins**: ligar.
-3. **SQL Editor**: rode os arquivos de `supabase/migrations/` na ordem do nome
-   (`20261123000000_base.sql`, `20261125000000_profiles.sql`, `20261126000000_workouts.sql`,
-   `20261127000000_monthly_tests.sql`, `20261128000000_weekly_plans.sql`,
-   `20261129000000_profile_rest_delete_account.sql`).
-4. Copie `.env.example` para `.env.local` e preencha `EXPO_PUBLIC_SUPABASE_URL` e
+2. **SQL Editor**: rode os arquivos de `supabase/migrations/` na ordem do nome.
+3. Copie `.env.example` para `.env.local` e preencha `EXPO_PUBLIC_SUPABASE_URL` e
    `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Project Settings → API). Nunca use a `service_role`.
-5. Reinicie o Expo (`npx expo start --clear`). Em **Perfil → Diagnóstico** aparece o ID do
-   usuário anônimo; "Registrar peso de teste" deve aparecer na tabela `body_logs` em segundos.
+4. Login (e-mail e senha, Google, código para recuperar a senha): siga
+   [`docs/configurar-login.md`](docs/configurar-login.md).
+5. Reinicie o Expo (`npx expo start --clear`).
 
 ## Estrutura
 
@@ -168,3 +165,16 @@ gatilho `movi_before_write`, RLS e políticas) + registro em `src/db/tables.ts`.
   e recomeça do onboarding. Sem internet não apaga nada e avisa.
 - `src/app/biblioteca.tsx` (menu ⋮): todos os exercícios com busca (sem acento), filtro
   por grupo, "Só com meus equipamentos" e a janela de informações.
+
+## Login (etapa 11)
+
+- `src/app/login.tsx`: Google, e-mail e senha, criar conta, código de confirmação e
+  "Esqueci minha senha" (código de 6 dígitos por e-mail, sem link).
+- `src/sync/authActions.ts`: as ações de login (Google com PKCE via `expo-web-browser`) e
+  as mensagens de erro em português. `src/sync/AuthProvider.tsx`: sessão; sem login
+  anônimo (uma sessão anônima antiga é encerrada).
+- `src/app/_layout.tsx`: rotas protegidas (`Stack.Protected`): sem login, só a tela de login.
+- `src/db/localData.ts`: o celular guarda os dados de uma conta por vez. Ao entrar com outra
+  conta, ou ao sair, os dados locais são apagados antes de sincronizar.
+- Depois do login, o app espera a primeira sincronização antes de decidir entre o
+  onboarding e o Início (quem já tem conta não refaz o onboarding).

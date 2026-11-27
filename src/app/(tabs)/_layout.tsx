@@ -1,16 +1,30 @@
 import { Redirect, Tabs } from 'expo-router';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ChartIcon, DumbbellIcon, HomeIcon, PersonIcon } from '@/components/icons';
+import { T } from '@/components/ui';
 import { strings } from '@/i18n';
 import { useProfile } from '@/profile/useProfile';
-import { colors, fonts } from '@/theme';
+import { useSync } from '@/sync/SyncProvider';
+import { colors, fonts, spacing } from '@/theme';
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
   const { profile, loading } = useProfile();
-  // Sem onboarding concluído, o app abre no onboarding (spec seção 4).
+  const { ready } = useSync();
   if (loading) return null;
+  // Logo depois do login, o perfil pode ainda estar vindo do servidor.
+  if (!profile && !ready)
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator color={colors.primary} />
+        <T variant="body" color={colors.textSecondary}>
+          {strings.login.loadingData}
+        </T>
+      </View>
+    );
+  // Sem onboarding concluído, o app abre no onboarding (spec seção 4).
   if (!profile) return <Redirect href="/onboarding" />;
   return (
     <Tabs
@@ -60,3 +74,7 @@ export default function TabLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md, backgroundColor: colors.background },
+});

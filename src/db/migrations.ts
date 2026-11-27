@@ -138,6 +138,13 @@ const MIGRATIONS: string[] = [
   ALTER TABLE profiles ADD COLUMN rest_circuit_exercise_s INTEGER;
   ALTER TABLE profiles ADD COLUMN rest_circuit_round_s INTEGER;
   `,
+  // 7: dados só do celular (não sincronizam), ex.: de quem são os dados guardados
+  `
+  CREATE TABLE IF NOT EXISTS app_meta (
+    key TEXT PRIMARY KEY NOT NULL,
+    value TEXT
+  );
+  `,
 ];
 
 export async function migrateDbIfNeeded(db: SQLiteDatabase): Promise<void> {

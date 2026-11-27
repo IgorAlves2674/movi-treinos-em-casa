@@ -12,6 +12,9 @@ import { formatDecimal } from '@/lib/dates';
 import { deleteAccount } from '@/profile/deleteAccount';
 import { answersFromProfile, restOf, type Section } from '@/profile/edit';
 import { resetProfileForTesting, useProfile } from '@/profile/useProfile';
+import { useAuth } from '@/sync/AuthProvider';
+import { signOut } from '@/sync/authActions';
+import { useSync } from '@/sync/SyncProvider';
 import { colors, fonts, radius, spacing } from '@/theme';
 import { REST } from '@/workout/generator';
 
@@ -24,6 +27,8 @@ export default function ProfileScreen() {
   const db = useSQLiteContext();
   const { profile } = useProfile();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmSignOut, setConfirmSignOut] = useState(false);
+  const email = useAuth().session?.user.email ?? null;
 
   if (!profile) return <Screen>{null}</Screen>;
 
@@ -58,7 +63,15 @@ export default function ProfileScreen() {
           {s.sectionAccount}
         </T>
         <Card style={styles.list}>
-          <Row label={s.subscription} value={s.subscriptionValue} first />
+          {email && <Row label={s.account} value={email} first />}
+          <Row label={s.subscription} value={s.subscriptionValue} first={!email} />
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setConfirmSignOut(true)}
+            style={({ pressed }) => [styles.row, styles.divider, pressed && styles.pressed]}
+          >
+            <T variant="label">{s.signOut}</T>
+          </Pressable>
           <Pressable
             accessibilityRole="button"
             onPress={() => setConfirmDelete(true)}
@@ -84,6 +97,7 @@ export default function ProfileScreen() {
       )}
 
       <DeleteDialog visible={confirmDelete} onClose={() => setConfirmDelete(false)} />
+      <SignOutDialog visible={confirmSignOut} onClose={() => setConfirmSignOut(false)} />
     </Screen>
   );
 }
@@ -176,6 +190,44 @@ function DeleteDialog({ visible, onClose }: { visible: boolean; onClose: () => v
             style={{ backgroundColor: colors.danger }}
           />
           <SecondaryButton label={s.deleteCancel} onPress={onClose} disabled={deleting} />
+        </Card>
+      </View>
+    </Modal>
+  );
+}
+
+/** Confirmação antes de sair. Tenta enviar o que falta; avisa se algo ainda não foi enviado. */
+function SignOutDialog({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+  const db = useSQLiteContext();
+  const { pendingCount, syncNow } = useSync();
+  const [busy, setBusy] = useState(false);
+
+  async function confirm() {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await syncNow();
+      await signOut(db);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+      <View style={styles.backdrop}>
+        <Card style={styles.dialog}>
+          <T variant="h2">{s.signOutTitle}</T>
+          <T variant="body" color={colors.textSecondary} style={{ lineHeight: 20 }}>
+            {s.signOutText}
+          </T>
+          {pendingCount > 0 && (
+            <T variant="caption" color={colors.danger}>
+              {fmt(s.signOutPending, { n: pendingCount })}
+            </T>
+          )}
+          <PrimaryButton label={busy ? s.signingOut : s.signOutConfirm} onPress={confirm} disabled={busy} />
+          <SecondaryButton label={s.deleteCancel} onPress={onClose} disabled={busy} />
         </Card>
       </View>
     </Modal>

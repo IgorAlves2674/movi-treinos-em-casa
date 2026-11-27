@@ -48,7 +48,7 @@ export function DevSyncPanel() {
   return (
     <Card style={styles.card}>
       <T variant="label">{s.title}</T>
-      <Row label={s.user} value={auth.userId ?? (supabase ? auth.error ?? s.noUser : s.supabaseMissing)} />
+      <Row label={s.user} value={auth.userId ?? (supabase ? s.noUser : s.supabaseMissing)} />
       <Row label={s.sync} value={syncLabel} />
       {sync.lastSyncAt && (
         <T variant="caption" color={colors.textSecondary}>

@@ -17,6 +17,8 @@ export const supabase: SupabaseClient | null =
           autoRefreshToken: true,
           persistSession: true,
           detectSessionInUrl: false,
+          // Login com Google: o app troca um código pela sessão (mais seguro em apps).
+          flowType: 'pkce',
         },
       })
     : null;

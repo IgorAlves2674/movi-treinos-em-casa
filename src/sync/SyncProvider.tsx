@@ -23,6 +23,8 @@ type SyncState = {
   lastSyncAt: Date | null;
   error: string | null;
   pendingCount: number;
+  /** A primeira sincronização desta conta já terminou (deu certo ou não). */
+  ready: boolean;
   syncNow: () => Promise<void>;
 };
 
@@ -40,6 +42,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const [lastSyncAt, setLastSyncAt] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pendingCount, setPendingCount] = useState(0);
+  // Conta cuja primeira sincronização já terminou.
+  const [syncedFor, setSyncedFor] = useState<string | null>(null);
 
   const running = useRef(false);
   const again = useRef(false);
@@ -72,6 +76,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       setStatus('error');
     } finally {
       running.current = false;
+      setSyncedFor(userId);
       await refreshPending();
     }
   }, [db, userId, refreshPending]);
@@ -118,7 +123,9 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   }, [syncNow]);
 
   return (
-    <SyncContext.Provider value={{ status, lastSyncAt, error, pendingCount, syncNow }}>
+    <SyncContext.Provider
+      value={{ status, lastSyncAt, error, pendingCount, ready: !supabase || !userId || syncedFor === userId, syncNow }}
+    >
       {children}
     </SyncContext.Provider>
   );
