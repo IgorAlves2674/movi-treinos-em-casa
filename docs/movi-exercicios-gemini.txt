@@ -1,0 +1,368 @@
+INSTRUÇÕES PARA AS ILUSTRAÇÕES DO APP MOVI
+
+
+ESTILO (igual à imagem anterior)
+- Mesmo personagem em todas: homem com contorno preto, pele cinza claro, short cinza escuro, sem rosto definido, descalço.
+- Fundo branco puro e liso (#FFFFFF), sem chão desenhado, sem sombra no fundo, sem cenário.
+- Cores chapadas, poucas sombras e sem textura nem degradê. Isso deixa o arquivo leve.
+- Sem texto, sem números, sem setas, sem logo, sem marca d'água.
+- O treino é EM CASA: não desenhe academia, rack, banco de supino nem máquinas. Use só o equipamento que eu indicar. "Cadeira" é uma cadeira comum de casa; "parede" é uma parede lisa.
+
+DUAS POSIÇÕES PARA DAR SENSAÇÃO DE MOVIMENTO
+- Cada imagem tem DUAS cenas lado a lado: ESQUERDA = COMEÇO do movimento, DIREITA = FIM do movimento (o ponto mais difícil, ex.: embaixo no agachamento, braços esticados no supino).
+- As duas cenas são o mesmo quadro, só a pose muda: mesma câmera, mesmo ângulo, mesmo tamanho do personagem, mesma posição dos pés/apoio, mesmo equipamento. O app vai alternar entre as duas, então qualquer diferença além da pose faz a imagem "pular".
+- Não coloque linha, borda ou espaço divisório entre as duas cenas.
+
+FORMATO
+- Imagem horizontal, proporção 2:1 (de preferência 2048 x 1024 pixels). Cada metade é um quadrado exato com uma cena.
+- Corpo inteiro visível dentro de cada metade, centralizado, com margem em volta (nada encostando na borda nem cortado).
+- Ângulo: o que mostra melhor o movimento, normalmente de lado ou em 3/4.
+- Exercícios de um lado só: mostre o lado direito.
+
+COMO VAMOS TRABALHAR
+- Faça UM exercício por vez, na ordem da lista abaixo.
+- Junto com cada imagem, escreva só o número, o nome do exercício e o nome do arquivo (ex.: "2. Agachamento livre - agachamento_livre.png").
+- Depois espere eu escrever "próximo". Se eu escrever "refazer", refaça o mesmo exercício corrigindo o que eu pedir.
+- Confira que a pose bate com a descrição "Como é" de cada exercício.
+
+
+LISTA DE EXERCÍCIOS (113)
+
+1. Agachamento na cadeira | arquivo: agachamento_cadeira.png | equipamento: cadeira | posição: em pé
+   Como é: Sente na ponta da cadeira, com os pés afastados na largura do quadril. Estique os braços à frente e incline o tronco um pouco para a frente. Empurre o chão com os pés e fique de pé, estendendo o quadril no final. Volte devagar até encostar de leve na cadeira e repita.
+
+2. Agachamento livre | arquivo: agachamento_livre.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Fique em pé com os pés um pouco mais afastados que o quadril e as pontas levemente para fora. Leve o quadril para trás e para baixo, como se fosse sentar, com os braços à frente. Desça até as coxas ficarem perto da horizontal, mantendo o peito aberto. Empurre o chão e suba até ficar em pé.
+
+3. Agachamento goblet | arquivo: agachamento_goblet.png | equipamento: halteres | posição: em pé
+   Como é: Segure um halter (ou kettlebell) na vertical, junto ao peito, com as duas mãos. Afaste os pés um pouco mais que o quadril. Desça levando o quadril para trás, com os cotovelos entre os joelhos. Suba empurrando o chão, sem afastar o peso do peito.
+
+4. Afundo | arquivo: afundo.png | equipamento: nenhum (só o corpo) | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Dê um passo largo à frente e apoie a ponta do pé de trás no chão. Desça em linha reta até o joelho de trás quase encostar no chão. Mantenha o tronco ereto e o joelho da frente alinhado com o pé. Suba empurrando o chão com o pé da frente. Faça todas as repetições e troque de perna.
+
+5. Ponte de glúteo | arquivo: ponte_gluteo.png | equipamento: nenhum (só o corpo) | posição: deitado
+   Como é: Deite de barriga para cima, com os joelhos dobrados e os pés apoiados no chão. Deixe os braços ao lado do corpo, com as palmas para baixo. Empurre o chão com os calcanhares e suba o quadril até alinhar joelhos, quadril e ombros. Contraia o glúteo no alto por um segundo e desça devagar.
+
+6. Stiff com halteres | arquivo: stiff_halteres.png | equipamento: halteres | posição: em pé
+   Como é: Fique em pé com um halter em cada mão, à frente das coxas. Com os joelhos levemente dobrados, leve o quadril para trás e incline o tronco. Desça os halteres rente às pernas até sentir alongar atrás das coxas, com as costas retas. Volte empurrando o quadril para a frente até ficar em pé.
+
+7. Elevação de panturrilha | arquivo: elevacao_panturrilha.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Fique em pé, com os pés afastados na largura do quadril. Se precisar, apoie as mãos na parede. Suba na ponta dos pés o mais alto que conseguir. Segure um segundo no alto. Desça devagar até apoiar os calcanhares.
+
+8. Flexão com joelhos apoiados | arquivo: flexao_joelhos.png | equipamento: nenhum (só o corpo) | posição: apoio no chão
+   Como é: Apoie as mãos no chão, um pouco mais afastadas que os ombros, e os joelhos atrás. Alinhe cabeça, tronco e coxas numa linha reta. Dobre os cotovelos e desça o peito em direção ao chão. Empurre o chão e volte à posição inicial.
+
+9. Flexão | arquivo: flexao_padrao.png | equipamento: nenhum (só o corpo) | posição: apoio no chão
+   Como é: Apoie as mãos no chão, um pouco mais afastadas que os ombros, e as pontas dos pés atrás. Contraia o abdômen para o corpo formar uma linha reta da cabeça aos calcanhares. Dobre os cotovelos e desça o peito até perto do chão. Empurre o chão e volte, sem perder o alinhamento.
+
+10. Desenvolvimento com halteres | arquivo: desenvolvimento_halteres.png | equipamento: halteres | posição: em pé
+   Como é: Fique em pé com um halter em cada mão, na altura dos ombros, cotovelos para os lados. Contraia o abdômen e o glúteo para não arquear as costas. Empurre os halteres para cima até esticar os braços. Desça devagar até a altura dos ombros.
+
+11. Elevação lateral | arquivo: elevacao_lateral.png | equipamento: halteres | posição: em pé
+   Como é: Fique em pé com um halter em cada mão, ao lado do corpo. Com os cotovelos levemente dobrados, abra os braços para os lados. Suba até a altura dos ombros. Desça devagar, controlando o peso.
+
+12. Tríceps francês sentado | arquivo: triceps_frances_sentado.png | equipamento: halteres | posição: sentado
+   Como é: Sente na cadeira com as costas retas e segure um halter com as duas mãos acima da cabeça. Mantenha os cotovelos apontados para cima, perto da cabeça. Dobre os cotovelos e desça o halter atrás da cabeça. Estique os braços e volte à posição inicial.
+
+13. Remada curvada com halteres | arquivo: remada_curvada_halteres.png | equipamento: halteres | posição: em pé
+   Como é: Com um halter em cada mão, dobre levemente os joelhos e incline o tronco à frente, com as costas retas. Deixe os braços esticados abaixo dos ombros. Puxe os halteres em direção ao quadril, levando os cotovelos para trás. Desça devagar até esticar os braços.
+
+14. Rosca bíceps | arquivo: rosca_biceps.png | equipamento: halteres | posição: em pé
+   Como é: Fique em pé com um halter em cada mão, braços esticados e palmas para a frente. Mantenha os cotovelos colados ao corpo. Dobre os cotovelos e suba os halteres até perto dos ombros. Desça devagar até esticar os braços.
+
+15. Prancha | arquivo: prancha.png | equipamento: nenhum (só o corpo) | posição: apoio no chão
+   Como é: Apoie os antebraços no chão, com os cotovelos embaixo dos ombros. Estique as pernas e apoie as pontas dos pés. Contraia o abdômen e o glúteo, formando uma linha reta da cabeça aos calcanhares. Segure a posição respirando normalmente.
+
+16. Abdominal | arquivo: abdominal_crunch.png | equipamento: nenhum (só o corpo) | posição: deitado
+   Como é: Deite de barriga para cima, com os joelhos dobrados e os pés no chão. Estique os braços em direção aos joelhos. Contraia o abdômen e tire os ombros do chão, sem puxar o pescoço. Desça devagar até encostar os ombros.
+
+17. Superman | arquivo: superman.png | equipamento: nenhum (só o corpo) | posição: deitado
+   Como é: Deite de barriga para baixo, com os braços esticados à frente. Olhe para o chão para manter o pescoço alinhado. Tire braços, peito e pernas do chão ao mesmo tempo. Segure um segundo no alto e desça devagar.
+
+18. Polichinelo | arquivo: polichinelo.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Fique em pé, com os pés juntos e os braços ao lado do corpo. Pule abrindo as pernas e levando os braços acima da cabeça. Pule de novo voltando à posição inicial. Mantenha um ritmo constante, aterrissando na ponta dos pés.
+
+19. Pular corda | arquivo: pular_corda.png | equipamento: corda de pular | posição: em pé
+   Como é: Segure as pontas da corda com os cotovelos perto do corpo. Gire a corda com os punhos, não com os braços inteiros. Dê pulos baixos, só o suficiente para a corda passar. Aterrisse na ponta dos pés, com os joelhos levemente dobrados.
+
+20. Marcha parada | arquivo: marcha_estacionaria.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Fique em pé, com o tronco ereto. Suba um joelho até perto da altura do quadril, balançando o braço oposto. Desça e suba o outro joelho, num ritmo constante. Apoie o pé no chão com suavidade, sem pular.
+
+21. Agachamento sumô | arquivo: agachamento_sumo.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Afaste bem os pés, mais que a largura dos ombros, com as pontas viradas para fora. Junte as mãos à frente do peito e mantenha o tronco alto. Desça levando os joelhos para fora, na direção das pontas dos pés. Empurre o chão e suba até ficar em pé.
+
+22. Agachamento búlgaro | arquivo: agachamento_bulgaro.png | equipamento: cadeira | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Fique de costas para a cadeira, a um passo grande dela, e apoie o peito de um pé no assento. Mantenha o tronco firme e as mãos na cintura ou ao lado do corpo. Desça dobrando a perna da frente até a coxa ficar quase na horizontal. Empurre o chão com o pé da frente para subir. Faça todas as repetições e troque de perna.
+
+23. Afundo reverso | arquivo: afundo_reverso.png | equipamento: nenhum (só o corpo) | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Fique em pé com os pés na largura do quadril. Dê um passo grande para trás e desça até o joelho de trás quase encostar no chão. Mantenha o tronco reto e o peso no pé da frente. Empurre com o pé da frente e volte à posição inicial. Alterne as pernas ou faça um lado de cada vez.
+
+24. Afundo lateral | arquivo: afundo_lateral.png | equipamento: nenhum (só o corpo) | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Fique em pé com os pés bem afastados para os lados. Leve o quadril para trás e dobre um joelho, deixando a outra perna esticada. Desça até a coxa da perna dobrada ficar quase na horizontal, com o pé inteiro no chão. Empurre o chão e volte ao centro. Alterne os lados.
+
+25. Subida na cadeira | arquivo: subida_cadeira.png | equipamento: cadeira | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Use uma cadeira firme, encostada na parede para não escorregar. Apoie o pé inteiro no assento e incline o tronco um pouco para a frente. Empurre com o pé que está na cadeira até ficar em pé sobre ela, juntando o outro pé. Desça devagar com o mesmo pé que subiu por último. Faça todas as repetições e troque de perna.
+
+26. Agachamento isométrico na parede | arquivo: agachamento_parede.png | equipamento: parede | posição: em pé
+   Como é: Encoste as costas na parede e afaste os pés dela uns dois palmos. Deslize as costas para baixo até os joelhos formarem um ângulo reto. Mantenha as costas na parede e os joelhos em cima dos tornozelos. Segure pelo tempo indicado, respirando normalmente.
+
+27. Ponte de glúteo com uma perna | arquivo: ponte_unilateral.png | equipamento: nenhum (só o corpo) | posição: deitado | um lado só (mostre o lado direito)
+   Como é: Deite de barriga para cima, com um pé no chão e a outra perna esticada para o alto. Deixe os braços ao lado do corpo. Empurre o chão com o calcanhar e suba o quadril até alinhar joelho, quadril e ombros. Desça devagar. Faça todas as repetições e troque de perna.
+
+28. Coice de glúteo | arquivo: coice_gluteo.png | equipamento: nenhum (só o corpo) | posição: apoio no chão | um lado só (mostre o lado direito)
+   Como é: Fique de quatro, com as mãos embaixo dos ombros e os joelhos embaixo do quadril. Mantendo o joelho dobrado, leve uma perna para trás e para cima, com a sola do pé virada para o teto. Suba até a coxa ficar alinhada com o tronco, apertando o glúteo. Volte devagar sem encostar o joelho no chão. Faça todas as repetições e troque de perna.
+
+29. Abdução de perna deitado de lado | arquivo: abducao_deitado.png | equipamento: nenhum (só o corpo) | posição: deitado | um lado só (mostre o lado direito)
+   Como é: Deite de lado com as pernas esticadas, uma em cima da outra, e apoie a cabeça no braço de baixo. Mantenha o quadril parado, sem girar para trás. Suba a perna de cima, com a ponta do pé virada para a frente. Desça devagar. Faça todas as repetições e troque de lado.
+
+30. Agachamento com salto | arquivo: agachamento_salto.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Fique com os pés na largura dos ombros. Agache levando os braços para trás. Salte com força para cima, jogando os braços para o alto. Aterrisse suave, com os joelhos dobrados, e já desça para o próximo salto.
+
+31. Flexão na parede | arquivo: flexao_parede.png | equipamento: parede | posição: em pé
+   Como é: Fique de frente para a parede, a um passo grande dela. Apoie as mãos na parede na altura dos ombros, um pouco mais abertas que eles. Com o corpo reto, dobre os cotovelos e aproxime o peito da parede. Empurre a parede até esticar os braços.
+
+32. Flexão inclinada | arquivo: flexao_inclinada.png | equipamento: cadeira | posição: apoio no chão
+   Como é: Encoste a cadeira na parede para não escorregar e apoie as mãos na beirada do assento. Leve os pés para trás até o corpo ficar reto, da cabeça aos calcanhares. Dobre os cotovelos e aproxime o peito do assento. Empurre até esticar os braços.
+
+33. Flexão declinada | arquivo: flexao_declinada.png | equipamento: cadeira | posição: apoio no chão
+   Como é: Apoie as pontas dos pés no assento da cadeira e as mãos no chão, um pouco mais abertas que os ombros. Deixe o corpo reto, da cabeça aos calcanhares. Dobre os cotovelos e desça o peito até perto do chão. Empurre até esticar os braços.
+
+34. Flexão diamante | arquivo: flexao_diamante.png | equipamento: nenhum (só o corpo) | posição: apoio no chão
+   Como é: Fique em posição de flexão com as mãos juntas embaixo do peito, formando um losango com os dedos. Mantenha o corpo reto, da cabeça aos calcanhares. Desça dobrando os cotovelos rente ao corpo. Empurre até esticar os braços.
+
+35. Flexão pike | arquivo: flexao_pike.png | equipamento: nenhum (só o corpo) | posição: apoio no chão
+   Como é: Fique em posição de flexão e leve o quadril para o alto, formando um V de cabeça para baixo. Deixe as mãos na largura dos ombros e a cabeça entre os braços. Dobre os cotovelos e leve o topo da cabeça na direção do chão, entre as mãos. Empurre até esticar os braços.
+
+36. Mergulho na cadeira | arquivo: mergulho_cadeira.png | equipamento: cadeira | posição: sentado
+   Como é: Sente na beirada de uma cadeira firme e apoie as mãos no assento, ao lado do quadril. Tire o quadril da cadeira e leve os pés para a frente, com os joelhos dobrados. Dobre os cotovelos para trás e desça o quadril. Empurre com as mãos até esticar os braços.
+
+37. Prancha lateral | arquivo: prancha_lateral.png | equipamento: nenhum (só o corpo) | posição: apoio no chão | um lado só (mostre o lado direito)
+   Como é: Deite de lado e apoie o antebraço no chão, com o cotovelo embaixo do ombro. Estique as pernas, uma em cima da outra. Suba o quadril até o corpo ficar reto, da cabeça aos pés. Segure pelo tempo indicado e troque de lado.
+
+38. Prancha com toque no ombro | arquivo: prancha_toque_ombro.png | equipamento: nenhum (só o corpo) | posição: apoio no chão
+   Como é: Fique em posição de flexão, com os braços esticados e os pés um pouco afastados. Tire uma mão do chão e toque o ombro oposto. Volte a mão para o chão e repita com a outra. Mantenha o quadril parado o tempo todo.
+
+39. Dead bug | arquivo: dead_bug.png | equipamento: nenhum (só o corpo) | posição: deitado
+   Como é: Deite de barriga para cima com os braços esticados para o teto e os joelhos dobrados no alto. Encoste a lombar no chão. Estique uma perna e leve o braço oposto para trás da cabeça, sem encostar no chão. Volte ao centro e troque os lados.
+
+40. Abdominal bicicleta | arquivo: abdominal_bicicleta.png | equipamento: nenhum (só o corpo) | posição: deitado
+   Como é: Deite de barriga para cima com as mãos atrás da cabeça e os pés fora do chão. Tire os ombros do chão. Leve um joelho em direção ao peito e gire o tronco, aproximando o cotovelo oposto dele. Troque os lados, esticando a perna que estava dobrada, como se pedalasse.
+
+41. Elevação de pernas | arquivo: elevacao_pernas.png | equipamento: nenhum (só o corpo) | posição: deitado
+   Como é: Deite de barriga para cima com as pernas esticadas e os braços ao lado do corpo. Encoste a lombar no chão. Suba as pernas juntas até apontarem para o teto. Desça devagar, parando antes de encostar os pés no chão.
+
+42. Bird dog | arquivo: bird_dog.png | equipamento: nenhum (só o corpo) | posição: apoio no chão
+   Como é: Fique de quatro, com as mãos embaixo dos ombros e os joelhos embaixo do quadril. Estique um braço para a frente e a perna oposta para trás, até ficarem alinhados com o tronco. Segure um segundo, sem girar o quadril. Volte e troque os lados.
+
+43. Canoa | arquivo: hollow_hold.png | equipamento: nenhum (só o corpo) | posição: deitado
+   Como é: Deite de barriga para cima com os braços esticados para trás da cabeça. Encoste bem a lombar no chão. Tire ombros e pernas do chão ao mesmo tempo, formando uma canoa. Segure pelo tempo indicado. Se a lombar sair do chão, suba mais as pernas.
+
+44. Abdominal remador | arquivo: abdominal_remador.png | equipamento: nenhum (só o corpo) | posição: deitado
+   Como é: Deite de barriga para cima com braços e pernas esticados. Ao mesmo tempo, suba o tronco e dobre os joelhos em direção ao peito. Leve os braços para a frente, ao lado das pernas. Volte devagar até deitar de novo.
+
+45. Burpee | arquivo: burpee.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Fique em pé, agache e apoie as mãos no chão à frente dos pés. Jogue os pés para trás e fique em posição de prancha. Traga os pés de volta para perto das mãos. Salte para cima com os braços esticados e já comece o próximo.
+
+46. Burpee sem salto | arquivo: burpee_sem_salto.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Fique em pé, agache e apoie as mãos no chão à frente dos pés. Leve um pé de cada vez para trás até ficar em posição de prancha. Volte um pé de cada vez para perto das mãos. Fique em pé, sem saltar, e repita.
+
+47. Corrida com joelho alto | arquivo: joelho_alto.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Corra no lugar subindo bem os joelhos, até a altura do quadril. Pise com a ponta dos pés. Balance os braços junto, como numa corrida. Mantenha o tronco reto e o ritmo pelo tempo indicado.
+
+48. Escalador | arquivo: escalador.png | equipamento: nenhum (só o corpo) | posição: apoio no chão
+   Como é: Fique em posição de flexão, com os braços esticados. Traga um joelho em direção ao peito. Volte a perna e traga a outra, alternando rápido. Mantenha o quadril baixo e os ombros em cima das mãos.
+
+49. Polichinelo sem salto | arquivo: polichinelo_sem_salto.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Fique em pé com os braços ao lado do corpo. Leve um pé para o lado e, ao mesmo tempo, suba os braços acima da cabeça. Volte ao centro e repita para o outro lado. Mantenha um ritmo constante, sem saltar.
+
+50. Patinador | arquivo: patinador.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Fique apoiado em uma perna, com o joelho dobrado e o tronco inclinado à frente. Salte para o lado e caia na outra perna. Cruze a perna livre por trás e balance os braços para ajudar. Continue saltando de um lado para o outro.
+
+51. Sombra de boxe | arquivo: sombra_boxe.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Fique com um pé à frente do outro, joelhos levemente dobrados e as mãos protegendo o rosto. Soque o ar à frente com uma mão, girando o tronco, e volte à guarda. Alterne as mãos num ritmo constante. Mantenha o abdômen firme e não estique o cotovelo com tranco.
+
+52. Rotação de braços | arquivo: rotacao_bracos.png | equipamento: nenhum (só o corpo) | posição: em pé
+   Como é: Fique em pé e abra os braços para os lados, na altura dos ombros. Faça círculos com os braços esticados, começando pequenos e aumentando. Depois de metade do tempo, inverta o sentido.
+
+53. Balanço de perna | arquivo: balanco_perna.png | equipamento: nenhum (só o corpo) | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Fique em pé ao lado de uma parede e apoie uma mão nela, se precisar de equilíbrio. Balance uma perna para a frente e para trás, com o joelho quase esticado. Aumente a amplitude aos poucos, sem forçar. Faça o tempo indicado e troque de perna.
+
+54. Supino no chão com halteres | arquivo: supino_chao_halteres.png | equipamento: halteres | posição: deitado
+   Como é: Deite de barriga para cima com os joelhos dobrados e um halter em cada mão. Comece com os braços esticados para o teto, na linha do peito. Desça os halteres até os cotovelos encostarem de leve no chão, abertos uns 45° do corpo. Empurre de volta até esticar os braços.
+
+55. Crucifixo no chão | arquivo: crucifixo_chao.png | equipamento: halteres | posição: deitado
+   Como é: Deite de barriga para cima com os joelhos dobrados e os halteres acima do peito, palmas uma de frente para a outra. Com os cotovelos levemente dobrados, abra os braços para os lados. Desça até os braços ficarem perto do chão, sentindo o peito alongar. Feche os braços como num abraço, voltando ao início.
+
+56. Pullover com halter | arquivo: pullover_halter.png | equipamento: halteres | posição: deitado
+   Como é: Deite de barriga para cima com os joelhos dobrados, segurando um halter com as duas mãos acima do peito. Com os cotovelos levemente dobrados, leve o halter para trás da cabeça. Desça até sentir alongar as costas, sem encostar no chão. Traga o halter de volta para cima do peito.
+
+57. Remada serrote | arquivo: remada_serrote.png | equipamento: halteres | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Apoie uma mão no assento de uma cadeira firme e incline o tronco até ficar quase paralelo ao chão. Segure o halter com a outra mão, braço esticado para baixo. Puxe o halter em direção ao quadril, levando o cotovelo para trás e para cima. Desça devagar. Faça todas as repetições e troque de lado.
+
+58. Crucifixo inverso com halteres | arquivo: crucifixo_inverso.png | equipamento: halteres | posição: em pé
+   Como é: Com um halter em cada mão, dobre levemente os joelhos e incline o tronco à frente, costas retas. Deixe os braços pendurados, com os cotovelos um pouco dobrados. Abra os braços para os lados até a altura dos ombros, apertando as escápulas. Desça devagar.
+
+59. Desenvolvimento Arnold | arquivo: desenvolvimento_arnold.png | equipamento: halteres | posição: em pé
+   Como é: Em pé, segure os halteres na frente dos ombros, com as palmas viradas para você. Ao subir, abra os cotovelos para os lados, girando as palmas para a frente. Termine com os braços esticados acima da cabeça. Desça fazendo o caminho inverso.
+
+60. Elevação frontal | arquivo: elevacao_frontal.png | equipamento: halteres | posição: em pé
+   Como é: Em pé, com um halter em cada mão na frente das coxas. Suba os braços esticados à frente até a altura dos ombros. Segure um instante e desça devagar.
+
+61. Encolhimento de ombros | arquivo: encolhimento_halteres.png | equipamento: halteres | posição: em pé
+   Como é: Em pé, com um halter em cada mão ao lado do corpo. Suba os ombros em direção às orelhas, sem dobrar os cotovelos. Segure um segundo no alto e desça devagar.
+
+62. Rosca martelo | arquivo: rosca_martelo.png | equipamento: halteres | posição: em pé
+   Como é: Em pé, com um halter em cada mão e as palmas viradas para o corpo. Mantenha os cotovelos colados ao lado do corpo. Dobre os cotovelos e suba os halteres sem girar os punhos. Desça devagar até esticar os braços.
+
+63. Rosca concentrada | arquivo: rosca_concentrada.png | equipamento: halteres | posição: sentado | um lado só (mostre o lado direito)
+   Como é: Sente na ponta da cadeira com as pernas afastadas e incline o tronco à frente. Apoie o cotovelo do braço com o halter na parte de dentro da coxa. Dobre o cotovelo e suba o halter em direção ao ombro. Desça devagar. Faça todas as repetições e troque de braço.
+
+64. Tríceps coice | arquivo: triceps_coice.png | equipamento: halteres | posição: em pé
+   Como é: Com um halter em cada mão, dobre os joelhos e incline o tronco à frente, costas retas. Suba os cotovelos até os braços ficarem colados ao lado do corpo. Estique os cotovelos levando os halteres para trás. Volte devagar até os antebraços ficarem pendurados.
+
+65. Afundo com halteres | arquivo: afundo_halteres.png | equipamento: halteres | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Em pé, com um halter em cada mão ao lado do corpo, dê um passo grande à frente. Desça até o joelho de trás quase encostar no chão. Mantenha o tronco reto e os braços esticados. Empurre com o pé da frente para subir. Faça todas as repetições e troque de perna.
+
+66. Agachamento búlgaro com halteres | arquivo: bulgaro_halteres.png | equipamento: halteres | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Fique de costas para a cadeira, com o peito de um pé apoiado no assento e um halter em cada mão. Mantenha o tronco firme e os braços esticados ao lado do corpo. Desça dobrando a perna da frente até a coxa ficar quase na horizontal. Suba empurrando com o pé da frente. Faça todas as repetições e troque de perna.
+
+67. Agachamento sumô com halter | arquivo: agachamento_sumo_halter.png | equipamento: halteres | posição: em pé
+   Como é: Afaste bem os pés, com as pontas viradas para fora, e segure um halter com as duas mãos entre as pernas. Mantenha os braços esticados e o tronco alto. Desça levando os joelhos para fora até as coxas ficarem perto da horizontal. Empurre o chão e suba.
+
+68. Ponte de glúteo com halter | arquivo: ponte_halter.png | equipamento: halteres | posição: deitado
+   Como é: Deite de barriga para cima com os joelhos dobrados e apoie o halter em cima do quadril, segurando com as duas mãos. Empurre o chão com os calcanhares e suba o quadril até alinhar joelhos, quadril e ombros. Aperte os glúteos no alto por um segundo. Desça devagar.
+
+69. Thruster com halteres | arquivo: thruster_halteres.png | equipamento: halteres | posição: em pé
+   Como é: Segure os halteres na altura dos ombros e afaste os pés na largura dos ombros. Agache até as coxas ficarem perto da horizontal. Suba com força e, no mesmo movimento, empurre os halteres acima da cabeça. Traga os halteres de volta aos ombros enquanto desce para o próximo agachamento.
+
+70. Elevação de panturrilha com halteres | arquivo: panturrilha_halteres.png | equipamento: halteres | posição: em pé
+   Como é: Em pé, com um halter em cada mão ao lado do corpo. Suba na ponta dos pés o mais alto que conseguir. Segure um segundo no alto. Desça devagar até os calcanhares encostarem no chão.
+
+71. Abdominal russo com halter | arquivo: abdominal_russo.png | equipamento: halteres | posição: deitado
+   Como é: Sente no chão com os joelhos dobrados e incline o tronco para trás, costas retas. Segure o halter com as duas mãos na frente do peito. Gire o tronco para um lado, levando o halter perto do quadril. Gire para o outro lado, num ritmo controlado.
+
+72. Agachamento com barra | arquivo: agachamento_barra.png | equipamento: barra com anilhas | posição: em pé
+   Como é: Apoie a barra nas costas, logo abaixo da nuca, segurando com as mãos um pouco mais abertas que os ombros. Afaste os pés na largura dos ombros, pontas levemente para fora. Leve o quadril para trás e para baixo até as coxas ficarem perto da horizontal. Empurre o chão e suba, mantendo o peito aberto.
+
+73. Levantamento terra | arquivo: levantamento_terra.png | equipamento: barra com anilhas | posição: em pé
+   Como é: Fique com o meio dos pés embaixo da barra e segure-a com as mãos na largura dos ombros. Dobre os joelhos até as canelas encostarem na barra, com as costas retas e o peito aberto. Empurre o chão com os pés e suba a barra rente às pernas até ficar em pé. Desça levando o quadril para trás, com a barra perto do corpo, até encostá-la no chão.
+
+74. Terra romeno com barra | arquivo: terra_romeno_barra.png | equipamento: barra com anilhas | posição: em pé
+   Como é: Em pé, segure a barra na frente das coxas, mãos na largura dos ombros. Com os joelhos levemente dobrados, leve o quadril para trás e desça a barra rente às pernas. Desça até sentir a parte de trás das coxas alongar, com as costas retas. Suba empurrando o quadril para a frente.
+
+75. Remada curvada com barra | arquivo: remada_curvada_barra.png | equipamento: barra com anilhas | posição: em pé
+   Como é: Segure a barra com as mãos um pouco mais abertas que os ombros. Dobre levemente os joelhos e incline o tronco à frente, costas retas. Puxe a barra em direção ao umbigo, levando os cotovelos para trás. Desça devagar até esticar os braços.
+
+76. Desenvolvimento com barra em pé | arquivo: desenvolvimento_barra.png | equipamento: barra com anilhas | posição: em pé
+   Como é: Em pé, apoie a barra na frente dos ombros, mãos um pouco mais abertas que eles. Contraia o abdômen e os glúteos. Empurre a barra para cima, passando perto do rosto, até esticar os braços. Desça devagar até a frente dos ombros.
+
+77. Supino no chão com barra | arquivo: supino_chao_barra.png | equipamento: barra com anilhas | posição: deitado
+   Como é: Deite de barriga para cima com os joelhos dobrados, segurando a barra acima do peito, braços esticados. Desça a barra até os cotovelos encostarem de leve no chão. Empurre a barra de volta até esticar os braços.
+
+78. Rosca direta com barra | arquivo: rosca_direta_barra.png | equipamento: barra com anilhas | posição: em pé
+   Como é: Em pé, segure a barra com as palmas para a frente, mãos na largura dos ombros. Com os cotovelos colados ao corpo, suba a barra em direção ao peito. Desça devagar até esticar os braços.
+
+79. Elevação pélvica com barra | arquivo: elevacao_pelvica_barra.png | equipamento: barra com anilhas | posição: deitado
+   Como é: Deite de barriga para cima com os joelhos dobrados e role a barra até em cima do quadril (use uma toalha para proteger). Segure a barra com as duas mãos. Empurre o chão com os calcanhares e suba o quadril até alinhar joelhos, quadril e ombros. Desça devagar.
+
+80. Swing com kettlebell | arquivo: swing_kettlebell.png | equipamento: kettlebell | posição: em pé
+   Como é: Com os pés um pouco mais afastados que os ombros, segure o kettlebell com as duas mãos. Leve o quadril para trás, deixando o kettlebell passar entre as pernas. Empurre o quadril para a frente com força, fazendo o kettlebell subir até a altura do peito. Deixe ele descer e já emende o próximo balanço.
+
+81. Swing com uma mão | arquivo: swing_uma_mao.png | equipamento: kettlebell | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Segure o kettlebell com uma mão, pés um pouco mais afastados que os ombros. Leve o quadril para trás, deixando o kettlebell passar entre as pernas. Empurre o quadril para a frente e deixe o kettlebell subir até a altura do peito. Mantenha os ombros retos, sem girar o tronco. Faça as repetições e troque de mão.
+
+82. Terra sumô com kettlebell | arquivo: terra_sumo_kettlebell.png | equipamento: kettlebell | posição: em pé
+   Como é: Afaste bem os pés, com as pontas para fora, e deixe o kettlebell no chão entre eles. Agache com as costas retas e segure a alça com as duas mãos. Suba empurrando o chão até ficar em pé, com os braços esticados. Desça devagar até encostar o kettlebell no chão.
+
+83. Clean com desenvolvimento | arquivo: clean_press_kettlebell.png | equipamento: kettlebell | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Com o kettlebell no chão entre os pés, leve o quadril para trás e segure a alça com uma mão. Suba com força e traga o kettlebell até a frente do ombro, girando a mão por baixo da alça. Empurre o kettlebell acima da cabeça até esticar o braço. Volte à frente do ombro e desça até o chão. Faça as repetições e troque de mão.
+
+84. Halo com kettlebell | arquivo: halo_kettlebell.png | equipamento: kettlebell | posição: em pé
+   Como é: Em pé, segure o kettlebell de cabeça para baixo pelas laterais da alça, na frente do peito. Passe o kettlebell em volta da cabeça, bem perto dela, até voltar à frente. Mantenha o abdômen firme e o tronco parado. Alterne o sentido a cada volta.
+
+85. Agachamento com kettlebell no ombro | arquivo: agachamento_rack_kettlebell.png | equipamento: kettlebell | posição: em pé | um lado só (mostre o lado direito)
+   Como é: Segure o kettlebell na frente de um ombro, com o cotovelo junto ao corpo. Estique o outro braço à frente ou para o lado para equilibrar. Agache até as coxas ficarem perto da horizontal, sem deixar o tronco tombar para o lado do peso. Suba. Faça as repetições e troque de lado.
+
+86. Remada sentado com elástico | arquivo: remada_elastico.png | equipamento: elástico com alça | posição: sentado
+   Como é: Sente no chão com as pernas esticadas e passe o elástico pela sola dos pés. Segure as alças com os braços esticados e o tronco reto. Puxe as alças em direção à barriga, levando os cotovelos para trás e juntando as escápulas. Volte devagar até esticar os braços.
+
+87. Abertura de braços com elástico | arquivo: abertura_elastico.png | equipamento: elástico com alça | posição: em pé
+   Como é: Em pé, segure o elástico com as duas mãos à frente do peito, braços esticados. Abra os braços para os lados, esticando o elástico até ele encostar no peito. Aperte as escápulas no fim do movimento. Volte devagar.
+
+88. Rosca com elástico | arquivo: rosca_elastico.png | equipamento: elástico com alça | posição: em pé
+   Como é: Pise no meio do elástico com os pés na largura do quadril e segure as alças. Com os cotovelos colados ao corpo, dobre os braços e suba as mãos até os ombros. Desça devagar, controlando o elástico.
+
+89. Tríceps com elástico na porta | arquivo: triceps_elastico.png | equipamento: elástico com alça | posição: em pé
+   Como é: Prenda o elástico no alto da porta (use a âncora de porta do elástico) e fique de frente para ela. Segure as alças com os cotovelos colados ao lado do corpo. Estique os cotovelos empurrando as mãos para baixo. Volte devagar até os antebraços ficarem na horizontal.
+
+90. Desenvolvimento com elástico | arquivo: desenvolvimento_elastico.png | equipamento: elástico com alça | posição: em pé
+   Como é: Pise no meio do elástico e segure as alças na altura dos ombros. Empurre as mãos para cima até esticar os braços. Desça devagar até a altura dos ombros.
+
+91. Caminhada lateral com miniband | arquivo: caminhada_lateral_miniband.png | equipamento: miniband | posição: em pé
+   Como é: Coloque a miniband logo acima dos joelhos e fique em meio agachamento. Dê um passo para o lado, mantendo a tensão no elástico. Traga o outro pé até a largura do quadril, sem juntar os pés. Ande alguns passos para um lado e volte para o outro.
+
+92. Concha com miniband | arquivo: concha_miniband.png | equipamento: miniband | posição: deitado | um lado só (mostre o lado direito)
+   Como é: Coloque a miniband acima dos joelhos e deite de lado, com os joelhos dobrados e os pés juntos. Apoie a cabeça no braço de baixo. Mantendo os pés encostados, abra o joelho de cima o máximo que conseguir sem girar o quadril. Feche devagar. Faça as repetições e troque de lado.
+
+93. Ponte com abertura e miniband | arquivo: ponte_abducao_miniband.png | equipamento: miniband | posição: deitado
+   Como é: Coloque a miniband acima dos joelhos e deite de barriga para cima, joelhos dobrados. Suba o quadril até alinhar joelhos, quadril e ombros. Lá em cima, abra os joelhos contra o elástico e feche de novo. Desça devagar e repita.
+
+94. Barra fixa | arquivo: barra_fixa.png | equipamento: barra fixa | posição: em pé
+   Como é: Segure a barra com as palmas viradas para a frente, mãos um pouco mais abertas que os ombros. Pendure-se com os braços esticados e os ombros firmes. Puxe o corpo para cima até o queixo passar da barra, levando os cotovelos para baixo. Desça devagar até esticar os braços.
+
+95. Barra fixa supinada | arquivo: barra_supinada.png | equipamento: barra fixa | posição: em pé
+   Como é: Segure a barra com as palmas viradas para você, mãos na largura dos ombros. Pendure-se com os braços esticados. Puxe o corpo para cima até o queixo passar da barra. Desça devagar até esticar os braços.
+
+96. Barra fixa negativa | arquivo: barra_negativa.png | equipamento: barra fixa | posição: em pé
+   Como é: Suba numa cadeira firme e segure a barra já com o queixo acima dela. Tire os pés da cadeira e segure a posição no alto. Desça o mais devagar que conseguir, contando de 3 a 5 segundos, até esticar os braços. Apoie os pés de novo na cadeira para voltar ao alto e repita.
+
+97. Elevação de joelhos pendurado | arquivo: elevacao_joelhos_barra.png | equipamento: barra fixa | posição: em pé
+   Como é: Pendure-se na barra com os braços esticados e as pernas juntas. Suba os joelhos em direção ao peito, sem balançar o corpo. Desça as pernas devagar até esticar.
+
+98. Barra australiana | arquivo: barra_australiana.png | equipamento: barra fixa | posição: deitado
+   Como é: Coloque a barra baixa, na altura da cintura, num suporte firme, e deite embaixo dela. Segure a barra com as mãos um pouco mais abertas que os ombros, calcanhares no chão e corpo reto. Puxe o peito até perto da barra, juntando as escápulas. Desça devagar até esticar os braços.
+
+99. Pular corda alternando os pés | arquivo: corda_alternada.png | equipamento: corda de pular | posição: em pé
+   Como é: Segure as pontas da corda com os cotovelos perto do corpo. Gire a corda com os punhos e, a cada volta, passe por cima dela com um pé de cada vez. Mantenha os saltos baixos, na ponta dos pés, como uma corridinha no lugar. Siga num ritmo constante pelo tempo indicado.
+
+100. Corda dupla | arquivo: corda_dupla.png | equipamento: corda de pular | posição: em pé
+   Como é: Comece pulando corda normal para pegar o ritmo. Dê um pulo mais alto e gire a corda mais rápido, para ela passar duas vezes embaixo dos pés. Aterrisse na ponta dos pés, com os joelhos levemente dobrados. Intercale pulos simples se precisar recuperar o ritmo.
+
+101. Caminhada na esteira | arquivo: caminhada_esteira.png | equipamento: esteira | posição: em pé
+   Como é: Suba na esteira parada, segure no apoio e comece numa velocidade baixa. Aumente a velocidade até uma caminhada firme, em que dá para conversar com algum esforço. Para deixar mais puxado, aumente a inclinação em vez da velocidade. Solte as mãos do apoio e balance os braços naturalmente.
+
+102. Corrida na esteira | arquivo: corrida_esteira.png | equipamento: esteira | posição: em pé
+   Como é: Aqueça caminhando por alguns minutos. Aumente a velocidade aos poucos até um trote confortável. Pise embaixo do corpo, com passos curtos, e mantenha o tronco levemente inclinado à frente. No fim, diminua a velocidade e caminhe antes de parar.
+
+103. Bicicleta ergométrica | arquivo: bicicleta_ergometrica.png | equipamento: bicicleta ergométrica | posição: sentado
+   Como é: Ajuste o banco: com o pedal embaixo, o joelho fica quase esticado. Segure o guidão sem travar os cotovelos e mantenha as costas retas. Pedale num ritmo constante, ajustando a carga para manter o esforço indicado. Nos tiros, aumente a carga ou a velocidade e depois volte ao ritmo leve.
+
+104. Elíptico | arquivo: eliptico.png | equipamento: elíptico | posição: em pé
+   Como é: Suba nos pedais segurando nos braços móveis do aparelho. Faça o movimento empurrando e puxando os braços junto com as pernas. Mantenha o tronco reto e o peso distribuído no pé inteiro. Ajuste a carga para manter o esforço indicado.
+
+105. Alongamento de quadríceps em pé | arquivo: alongamento_quadriceps.png | equipamento: nenhum (só o corpo) | posição: em pé | um lado só (mostre o lado direito) (alongamento: COMEÇO = posição neutra em pé/sentado, FIM = posição alongada)
+   Como é: Em pé, apoie uma mão na parede se precisar de equilíbrio. Dobre um joelho e segure o pé atrás, puxando o calcanhar em direção ao glúteo. Mantenha os joelhos alinhados e o quadril encaixado. Segure e troque de perna.
+
+106. Alongamento de posteriores sentado | arquivo: alongamento_posteriores.png | equipamento: nenhum (só o corpo) | posição: sentado (alongamento: COMEÇO = posição neutra em pé/sentado, FIM = posição alongada)
+   Como é: Sente no chão com as pernas esticadas à frente. Incline o tronco à frente a partir do quadril, levando as mãos em direção aos pés. Vá até sentir alongar a parte de trás das coxas, sem forçar. Segure respirando devagar.
+
+107. Joelho ao peito | arquivo: alongamento_gluteo.png | equipamento: nenhum (só o corpo) | posição: deitado | um lado só (mostre o lado direito) (alongamento: COMEÇO = posição neutra em pé/sentado, FIM = posição alongada)
+   Como é: Deite de barriga para cima com as pernas esticadas. Abrace um joelho e puxe em direção ao peito. Mantenha a outra perna esticada no chão e os ombros relaxados. Segure e troque de lado.
+
+108. Alongamento de peitoral | arquivo: alongamento_peitoral.png | equipamento: nenhum (só o corpo) | posição: em pé (alongamento: COMEÇO = posição neutra em pé/sentado, FIM = posição alongada)
+   Como é: Em pé, entrelace as mãos atrás das costas. Estique os braços e afaste as mãos do corpo, abrindo o peito. Leve os ombros para trás e para baixo. Segure respirando devagar.
+
+109. Alongamento de ombro cruzado | arquivo: alongamento_ombro.png | equipamento: nenhum (só o corpo) | posição: em pé | um lado só (mostre o lado direito) (alongamento: COMEÇO = posição neutra em pé/sentado, FIM = posição alongada)
+   Como é: Em pé, leve um braço esticado na frente do peito. Com a outra mão, puxe esse braço para perto do corpo, segurando acima do cotovelo. Mantenha o ombro baixo, longe da orelha. Segure e troque de braço.
+
+110. Alongamento de tríceps | arquivo: alongamento_triceps.png | equipamento: nenhum (só o corpo) | posição: em pé | um lado só (mostre o lado direito) (alongamento: COMEÇO = posição neutra em pé/sentado, FIM = posição alongada)
+   Como é: Em pé, leve um braço para cima e dobre o cotovelo, deixando a mão atrás da cabeça. Com a outra mão, empurre de leve o cotovelo para trás. Mantenha o tronco reto, sem arquear a lombar. Segure e troque de braço.
+
+111. Alongamento de panturrilha na parede | arquivo: alongamento_panturrilha.png | equipamento: parede | posição: em pé | um lado só (mostre o lado direito) (alongamento: COMEÇO = posição neutra em pé/sentado, FIM = posição alongada)
+   Como é: De frente para a parede, apoie as mãos nela na altura do peito. Dê um passo grande para trás com uma perna, deixando-a esticada e o calcanhar no chão. Dobre a perna da frente e leve o quadril em direção à parede até sentir a panturrilha de trás. Segure e troque de perna.
+
+112. Postura da criança | arquivo: alongamento_lombar.png | equipamento: nenhum (só o corpo) | posição: apoio no chão (alongamento: COMEÇO = posição neutra em pé/sentado, FIM = posição alongada)
+   Como é: Ajoelhe no chão e sente sobre os calcanhares. Incline o tronco à frente e estique os braços no chão, à frente da cabeça. Deixe a testa perto do chão e relaxe os ombros. Segure respirando fundo, soltando as costas a cada expiração.
+
+113. Cobra | arquivo: alongamento_abdomen.png | equipamento: nenhum (só o corpo) | posição: deitado (alongamento: COMEÇO = posição neutra em pé/sentado, FIM = posição alongada)
+   Como é: Deite de barriga para baixo com as mãos no chão, ao lado do peito. Empurre o chão e levante o tronco, deixando o quadril encostado. Suba só até onde for confortável para a lombar. Segure respirando devagar.
