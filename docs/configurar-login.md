@@ -17,9 +17,11 @@ O Supabase e o Google precisam ser configurados uma vez, em 4 partes. Você não
    - Clique em **Save**.
 4. Na mesma tela, em **Allow anonymous sign-ins**: **desligue** e salve. O app não usa mais login anônimo.
 
-## Parte 2: Supabase, código para recuperar a senha (3 min)
+## Parte 2: Supabase, código para recuperar a senha (DEPOIS, antes de lançar)
 
-No app, "Esqueci minha senha" manda um **código de 6 dígitos** por e-mail, em vez de um link. Para o e-mail mostrar o código:
+> **Pule por enquanto.** O Supabase só deixa mudar o texto dos e-mails depois de configurar um serviço de e-mail próprio (**Set up SMTP**). Vamos fazer isso antes de lançar, junto com ligar o **Confirm email**. Até lá, o "Esqueci minha senha" do app não funciona: o e-mail padrão manda um link, e o app espera um código.
+
+No app, "Esqueci minha senha" manda um **código de 6 dígitos** por e-mail, em vez de um link. Depois do SMTP configurado, para o e-mail mostrar o código:
 
 1. Clique em **Authentication**, depois em **Emails** (ou **Email Templates**) e escolha **Reset Password**.
 2. Troque o texto do e-mail por este:
@@ -80,11 +82,13 @@ No app, "Esqueci minha senha" manda um **código de 6 dígitos** por e-mail, em 
 ---
 
 ## Testar no iPhone (Expo Go)
+> **Para o Google funcionar no Expo Go, abra o Expo em modo túnel:** `npm run start:tunnel` (em vez de `npx expo start`). O Supabase não aceita voltar para endereços com IP (`exp://192.168…`), só com nome; o túnel dá um nome (`exp://….exp.direct`). E-mail e senha funcionam nos dois modos. O app instalado de verdade usa `movi://` e não precisa disso.
+
 1. Recarregue o app no Expo Go. Ele abre na tela de login (a sessão anônima antiga sai sozinha).
 2. **E-mail e senha:** toque em **Não tem conta? Criar conta**, digite e-mail e senha (mínimo 6 caracteres) e toque em **Criar conta**. Como o Confirm email está desligado, você entra direto e cai no onboarding.
 3. **Sair:** Perfil, depois **Sair da conta**. Depois entre de novo com o mesmo e-mail e senha: seus dados voltam do servidor.
 4. **Google:** saia e toque em **Continuar com Google**. Abre uma janela do Google, você escolhe a conta e volta para o app.
-5. **Esqueci minha senha:** pede o código, você recebe por e-mail e cria uma senha nova.
+5. **Esqueci minha senha:** fica para depois do SMTP (ver Parte 2).
 
 ## O que acontece com os dados de teste antigos
 Os treinos, pesos e testes feitos com o login anônimo **saem do celular** no primeiro login com a conta nova. O celular guarda os dados de uma conta por vez, para os dados de uma pessoa nunca irem para a conta de outra.
