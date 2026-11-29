@@ -1,29 +1,36 @@
-INSTRUÇÕES PARA AS ILUSTRAÇÕES DO APP MOVI
+INSTRUÇÕES PARA AS ILUSTRAÇÕES DO APP MOVI (treinos em casa)
 
+Anexei uma imagem de referência (um supino). Ela define o ESTILO de todas as ilustrações. Quero 113 ilustrações, uma para cada exercício da lista no fim deste arquivo.
 
-ESTILO (igual à imagem anterior)
-- Mesmo personagem em todas: homem com contorno preto, pele cinza claro, short cinza escuro, sem rosto definido, descalço.
-- Fundo branco puro e liso (#FFFFFF), sem chão desenhado, sem sombra no fundo, sem cenário.
-- Cores chapadas, poucas sombras e sem textura nem degradê. Isso deixa o arquivo leve.
-- Sem texto, sem números, sem setas, sem logo, sem marca d'água.
-- O treino é EM CASA: não desenhe academia, rack, banco de supino nem máquinas. Use só o equipamento que eu indicar. "Cadeira" é uma cadeira comum de casa; "parede" é uma parede lisa.
+FAÇA TUDO DE UMA VEZ
+- Gere todas as 113 imagens em sequência, na ordem da lista, sem parar para me perguntar nada e sem esperar eu escrever "próximo" ou "continuar".
+- Não pule nenhum exercício, não junte dois exercícios na mesma imagem e não mude a ordem.
+- Junto com cada imagem, escreva só uma linha: o número e o nome do arquivo (ex.: "2 - agachamento_livre.png").
+- Se você atingir algum limite e precisar parar, escreva "Parei no número X". Quando eu escrever "continue", siga do número seguinte, com as mesmas regras.
+- Ao terminar (ou ao parar), se conseguir, junte todas as imagens geradas até ali em um arquivo ZIP, com cada imagem salva com o nome de arquivo exato da lista (ex.: agachamento_livre.png).
 
-DUAS POSIÇÕES PARA DAR SENSAÇÃO DE MOVIMENTO
-- Cada imagem tem DUAS cenas lado a lado: ESQUERDA = COMEÇO do movimento, DIREITA = FIM do movimento (o ponto mais difícil, ex.: embaixo no agachamento, braços esticados no supino).
-- As duas cenas são o mesmo quadro, só a pose muda: mesma câmera, mesmo ângulo, mesmo tamanho do personagem, mesma posição dos pés/apoio, mesmo equipamento. O app vai alternar entre as duas, então qualquer diferença além da pose faz a imagem "pular".
-- Não coloque linha, borda ou espaço divisório entre as duas cenas.
+ESTILO: IGUAL À REFERÊNCIA, EM TODAS AS IMAGENS
+- O mesmo personagem em todas as 113: homem careca, sem rosto detalhado, corpo atlético com músculos marcados, pele cinza claro, short cinza escuro, descalço, contorno preto.
+- Ilustração em tons de cinza (preto, cinzas e branco), traço limpo, cores chapadas, sombreado leve. Sem cores.
+- Fundo branco puro e liso (#FFFFFF), sem chão desenhado, sem sombra no chão, sem cenário, sem paredes (a não ser quando o exercício usa parede).
+- Sem texto, números, setas, logo ou marca d'água dentro da imagem.
+- Não mude o personagem, o estilo, as proporções nem o fundo de uma imagem para outra. Elas vão aparecer lado a lado no app, então qualquer diferença fica visível.
+- IMPORTANTE: a referência tem rack e banco de academia. NÃO copie isso. O app é de treino EM CASA: desenhe só o equipamento indicado em cada exercício. "Cadeira" é uma cadeira comum de casa. "Parede" é uma parede lisa. "Nenhum" é só o corpo, no chão.
+
+DUAS POSES POR IMAGEM, PARA DAR SENSAÇÃO DE MOVIMENTO
+- Cada imagem mostra o mesmo exercício duas vezes, lado a lado:
+  - metade ESQUERDA = COMEÇO do movimento;
+  - metade DIREITA = FIM do movimento (o ponto mais difícil: embaixo no agachamento, braços esticados no supino, quadril no alto na ponte etc.).
+- Nos alongamentos (itens 105 a 113): ESQUERDA = posição neutra, DIREITA = posição alongada.
+- As duas metades precisam ser o mesmo quadro, mudando só a pose: mesma câmera, mesmo ângulo, mesmo tamanho do personagem, mesma posição dos pés ou do apoio no chão, mesmo equipamento no mesmo lugar. O app alterna as duas metades rapidamente; qualquer diferença além da pose faz o personagem "pular".
+- Sem linha, borda ou espaço divisório entre as metades.
+- A pose deve bater com o texto "Como é" do exercício.
+- Ângulo: o que mostra melhor o movimento (normalmente de lado ou em 3/4). Exercícios de um lado só: mostre o lado direito do corpo trabalhando.
 
 FORMATO
-- Imagem horizontal, proporção 2:1 (de preferência 2048 x 1024 pixels). Cada metade é um quadrado exato com uma cena.
-- Corpo inteiro visível dentro de cada metade, centralizado, com margem em volta (nada encostando na borda nem cortado).
-- Ângulo: o que mostra melhor o movimento, normalmente de lado ou em 3/4.
-- Exercícios de um lado só: mostre o lado direito.
-
-COMO VAMOS TRABALHAR
-- Faça UM exercício por vez, na ordem da lista abaixo.
-- Junto com cada imagem, escreva só o número, o nome do exercício e o nome do arquivo (ex.: "2. Agachamento livre - agachamento_livre.png").
-- Depois espere eu escrever "próximo". Se eu escrever "refazer", refaça o mesmo exercício corrigindo o que eu pedir.
-- Confira que a pose bate com a descrição "Como é" de cada exercício.
+- Imagem horizontal, 1536 x 1024 pixels, em PNG.
+- Cada metade (768 x 1024) contém uma pose completa: corpo inteiro e equipamento visíveis, centralizados, com margem em volta. Nada encostando na borda ou na linha do meio, nada cortado.
+- Em todas as imagens, o personagem deve ocupar mais ou menos a mesma altura dentro da sua metade.
 
 
 LISTA DE EXERCÍCIOS (113)
