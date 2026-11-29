@@ -11,7 +11,7 @@ const native = true;
 /**
  * Abertura do app: as letras de "movi" sobem uma a uma, o ponto "cai" no lugar
  * e a frase aparece. Fica por cima do app enquanto ele carrega (`ready`) e some
- * com um fade (~4 s no total). Só quando o app abre do zero: voltar de outro
+ * com um fade (~3 s no total). Só quando o app abre do zero: voltar de outro
  * app não mostra de novo (o componente vive no layout raiz e não remonta).
  */
 export function SplashIntro({ ready }: { ready: boolean }) {
@@ -24,22 +24,22 @@ export function SplashIntro({ ready }: { ready: boolean }) {
 
   useEffect(() => {
     Animated.sequence([
-      Animated.delay(250),
+      Animated.delay(180),
       Animated.stagger(
-        160,
+        120,
         letters.map((v) =>
-          Animated.timing(v, { toValue: 1, duration: 700, easing: Easing.out(Easing.cubic), useNativeDriver: native }),
+          Animated.timing(v, { toValue: 1, duration: 550, easing: Easing.out(Easing.cubic), useNativeDriver: native }),
         ),
       ),
-      Animated.timing(dot, { toValue: 1, duration: 550, easing: Easing.out(Easing.back(2.2)), useNativeDriver: native }),
-      Animated.timing(tagline, { toValue: 1, duration: 500, easing: Easing.out(Easing.quad), useNativeDriver: native }),
-      Animated.delay(1000),
+      Animated.timing(dot, { toValue: 1, duration: 450, easing: Easing.out(Easing.back(2.2)), useNativeDriver: native }),
+      Animated.timing(tagline, { toValue: 1, duration: 400, easing: Easing.out(Easing.quad), useNativeDriver: native }),
+      Animated.delay(700),
     ]).start(() => setIntroDone(true));
   }, [letters, dot, tagline]);
 
   useEffect(() => {
     if (!introDone || !ready) return;
-    Animated.timing(exit, { toValue: 1, duration: 550, easing: Easing.in(Easing.quad), useNativeDriver: native }).start(() =>
+    Animated.timing(exit, { toValue: 1, duration: 450, easing: Easing.in(Easing.quad), useNativeDriver: native }).start(() =>
       setGone(true),
     );
   }, [introDone, ready, exit]);
