@@ -31,6 +31,9 @@ export const ptBR = {
   login: {
     tagline: 'Treinos de corpo inteiro em casa, montados para você.',
     google: 'Continuar com Google',
+    emailButton: 'Continuar com e-mail',
+    signInTitle: 'Entrar com e-mail',
+    signUpTitle: 'Criar conta',
     or: 'ou',
     email: 'E-mail',
     emailPlaceholder: 'voce@email.com',

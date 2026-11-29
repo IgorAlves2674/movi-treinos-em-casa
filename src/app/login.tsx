@@ -1,10 +1,22 @@
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  Animated,
+  Easing,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type TextInputProps,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-import { Field } from '@/components/form';
-import { PrimaryButton, T } from '@/components/ui';
+import { MoviSymbol } from '@/components/MoviSymbol';
 import { fmt, strings } from '@/i18n';
 import {
   confirmSignUp,
@@ -16,17 +28,29 @@ import {
   signInWithGoogle,
   signUpWithEmail,
 } from '@/sync/authActions';
-import { colors, fonts, radius, spacing } from '@/theme';
+import { fonts } from '@/theme';
 
 const s = strings.login;
-type Mode = 'signin' | 'signup' | 'signupCode' | 'reset' | 'resetCode';
+type Mode = 'start' | 'signin' | 'signup' | 'signupCode' | 'reset' | 'resetCode';
+
+// Tela escura, preto e branco (nova identidade visual).
+const C = {
+  bg: '#000000',
+  text: '#FFFFFF',
+  muted: '#8E8E93',
+  faint: '#636366',
+  card: '#1C1C1E',
+  border: '#2C2C2E',
+  danger: '#FF6B5E',
+};
 
 /**
- * Tela de login (etapa 11): Google ou e-mail e senha. Ao entrar, o app segue
- * sozinho (rotas protegidas no _layout): para o onboarding ou para o Início.
+ * Tela de login (etapa 11): Google ou e-mail e senha. Começa com a logo grande
+ * apagada no fundo e dois botões; o formulário de e-mail só aparece ao tocar em
+ * "Continuar com e-mail". Ao entrar, o app segue sozinho (rotas protegidas no _layout).
  */
 export default function LoginScreen() {
-  const [mode, setMode] = useState<Mode>('signin');
+  const [mode, setMode] = useState<Mode>('start');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');
@@ -93,161 +117,273 @@ export default function LoginScreen() {
   }
 
   const isCode = mode === 'signupCode' || mode === 'resetCode';
-  const label = busy
-    ? s.working
-    : { signin: s.signIn, signup: s.signUp, signupCode: s.confirm, reset: s.sendCode, resetCode: s.savePassword }[mode];
+  const back = () => go(mode === 'signin' || mode === 'signup' ? 'start' : 'signin');
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <View style={styles.brand}>
-            <T variant="logo" color={colors.primary} style={styles.logo}>
-              movi<T variant="logo" style={styles.logo}>.</T>
-            </T>
-            <T variant="body" color={colors.textSecondary} style={styles.center}>
-              {s.tagline}
-            </T>
-          </View>
-
-          {(mode === 'signin' || mode === 'signup') && (
-            <>
-              <GoogleButton disabled={busy} onPress={() => run(signInWithGoogle)} />
-              <View style={styles.orRow}>
-                <View style={styles.orLine} />
-                <T variant="caption" color={colors.textSecondary}>
-                  {s.or}
-                </T>
-                <View style={styles.orLine} />
-              </View>
-            </>
-          )}
-
-          {(mode === 'reset' || isCode) && (
-            <View style={{ gap: 4 }}>
-              <T variant="h2">{mode === 'signupCode' ? s.codeTitle : s.resetTitle}</T>
-              <T variant="body" color={colors.textSecondary}>
-                {isCode ? fmt(s.codeSent, { email: email.trim() }) : s.resetHint}
-              </T>
+    <View style={styles.screen}>
+      <StatusBar style="light" />
+      <Backdrop compact={mode !== 'start'} />
+      <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
+        {mode === 'start' ? (
+          <View style={styles.start}>
+            <Brand />
+            <View style={styles.buttons}>
+              <WhiteButton disabled={busy} onPress={() => run(signInWithGoogle)} icon={<GoogleG />} label={s.google} />
+              <DarkButton disabled={busy} onPress={() => go('signin')} label={s.emailButton} />
+              {error && <Text style={[styles.error, { textAlign: 'center' }]}>{error}</Text>}
+              <Text style={styles.terms}>{s.terms}</Text>
             </View>
-          )}
+          </View>
+        ) : (
+          <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+            <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
+              <Pressable accessibilityRole="button" onPress={back} hitSlop={12} style={styles.backBtn}>
+                <Svg width={22} height={22} viewBox="0 0 24 24">
+                  <Path d="M15 5l-7 7 7 7" stroke={C.text} strokeWidth={2.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </Svg>
+              </Pressable>
 
-          {!isCode && (
-            <Field
-              label={s.email}
-              value={email}
-              onChangeText={setEmail}
-              placeholder={s.emailPlaceholder}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoCorrect={false}
-              autoComplete="email"
-              textContentType="emailAddress"
-              returnKeyType={mode === 'reset' ? 'send' : 'next'}
-              onSubmitEditing={mode === 'reset' ? submit : undefined}
-            />
-          )}
-          {isCode && (
-            <Field
-              label={s.code}
-              value={code}
-              onChangeText={(t) => setCode(t.replace(/\D/g, '').slice(0, 6))}
-              placeholder="000000"
-              keyboardType="number-pad"
-              autoComplete="one-time-code"
-              textContentType="oneTimeCode"
-              maxLength={6}
-            />
-          )}
-          {(mode === 'signin' || mode === 'signup' || mode === 'resetCode') && (
-            <Field
-              label={mode === 'signin' ? s.password : fmt(mode === 'signup' ? s.passwordNew : s.newPassword, { n: MIN_PASSWORD })}
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              autoCapitalize="none"
-              autoCorrect={false}
-              autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-              textContentType={mode === 'signin' ? 'password' : 'newPassword'}
-              returnKeyType="go"
-              onSubmitEditing={submit}
-            />
-          )}
+              <View style={{ gap: 8, marginBottom: 8 }}>
+                <Text style={styles.title}>
+                  {
+                    {
+                      signin: s.signInTitle,
+                      signup: s.signUpTitle,
+                      signupCode: s.codeTitle,
+                      reset: s.resetTitle,
+                      resetCode: s.resetTitle,
+                    }[mode]
+                  }
+                </Text>
+                {(mode === 'reset' || isCode) && (
+                  <Text style={styles.hint}>{isCode ? fmt(s.codeSent, { email: email.trim() }) : s.resetHint}</Text>
+                )}
+              </View>
 
-          {error && (
-            <T variant="body" color={colors.danger} style={styles.center}>
-              {error}
-            </T>
-          )}
+              {!isCode && (
+                <DarkField
+                  label={s.email}
+                  value={email}
+                  onChangeText={setEmail}
+                  placeholder={s.emailPlaceholder}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  autoComplete="email"
+                  textContentType="emailAddress"
+                  returnKeyType={mode === 'reset' ? 'send' : 'next'}
+                  onSubmitEditing={mode === 'reset' ? submit : undefined}
+                />
+              )}
+              {isCode && (
+                <DarkField
+                  label={s.code}
+                  value={code}
+                  onChangeText={(t) => setCode(t.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="000000"
+                  keyboardType="number-pad"
+                  autoComplete="one-time-code"
+                  textContentType="oneTimeCode"
+                  maxLength={6}
+                />
+              )}
+              {(mode === 'signin' || mode === 'signup' || mode === 'resetCode') && (
+                <DarkField
+                  label={mode === 'signin' ? s.password : fmt(mode === 'signup' ? s.passwordNew : s.newPassword, { n: MIN_PASSWORD })}
+                  value={password}
+                  onChangeText={setPassword}
+                  secureTextEntry
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
+                  textContentType={mode === 'signin' ? 'password' : 'newPassword'}
+                  returnKeyType="go"
+                  onSubmitEditing={submit}
+                />
+              )}
 
-          <PrimaryButton label={label} onPress={submit} disabled={busy || (isCode && code.length < 6)} />
+              {error && <Text style={styles.error}>{error}</Text>}
 
-          {mode === 'signin' && (
-            <>
-              <Link label={s.forgot} onPress={() => go('reset')} />
-              <Link label={s.toSignUp} onPress={() => go('signup')} />
-            </>
-          )}
-          {mode === 'signup' && <Link label={s.toSignIn} onPress={() => go('signin')} />}
-          {(mode === 'reset' || isCode) && <Link label={s.back} onPress={() => go('signin')} />}
+              <WhiteButton
+                label={
+                  busy
+                    ? s.working
+                    : { signin: s.signIn, signup: s.signUp, signupCode: s.confirm, reset: s.sendCode, resetCode: s.savePassword }[mode]
+                }
+                onPress={submit}
+                disabled={busy || (isCode && code.length < 6)}
+                style={{ marginTop: 8 }}
+              />
 
-          <T variant="caption" color={colors.textSecondary} style={[styles.center, { marginTop: spacing.md }]}>
-            {s.terms}
-          </T>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+              {mode === 'signin' && (
+                <>
+                  <TextLink label={s.forgot} onPress={() => go('reset')} />
+                  <TextLink label={s.toSignUp} onPress={() => go('signup')} />
+                </>
+              )}
+              {mode === 'signup' && <TextLink label={s.toSignIn} onPress={() => go('signin')} />}
+            </ScrollView>
+          </KeyboardAvoidingView>
+        )}
+      </SafeAreaView>
+    </View>
   );
 }
 
-function Link({ label, onPress }: { label: string; onPress: () => void }) {
+/** Fundo: brilho suave e a logo grande e apagada, sumindo no preto. Entra com um fade. */
+function Backdrop({ compact }: { compact: boolean }) {
+  const [anim] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    Animated.timing(anim, { toValue: 1, duration: 1100, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  }, [anim]);
+
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} hitSlop={8} style={{ alignSelf: 'center' }}>
-      <T variant="label" color={colors.primary}>
-        {label}
-      </T>
-    </Pressable>
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
+        <Defs>
+          <RadialGradient id="glow" cx="50%" cy="28%" rx="75%" ry="38%">
+            <Stop offset="0" stopColor="#FFFFFF" stopOpacity={0.1} />
+            <Stop offset="1" stopColor="#FFFFFF" stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+        <Rect width="100%" height="100%" fill="url(#glow)" />
+      </Svg>
+      <Animated.View
+        style={[
+          styles.symbolWrap,
+          {
+            opacity: anim.interpolate({ inputRange: [0, 1], outputRange: [0, compact ? 0.07 : 0.22] }),
+            transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }) }],
+          },
+        ]}
+      >
+        <MoviSymbol size={360} />
+      </Animated.View>
+      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
+        <Defs>
+          <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0.35" stopColor="#000000" stopOpacity={0} />
+            <Stop offset="0.62" stopColor="#000000" stopOpacity={0.9} />
+            <Stop offset="0.72" stopColor="#000000" stopOpacity={1} />
+          </LinearGradient>
+        </Defs>
+        <Rect width="100%" height="100%" fill="url(#fade)" />
+      </Svg>
+    </View>
   );
 }
 
-/** Botão "Continuar com Google" no padrão visual do Google (fundo branco, logo colorido). */
-function GoogleButton({ onPress, disabled }: { onPress: () => void; disabled?: boolean }) {
+function Brand() {
+  return (
+    <View style={styles.brand}>
+      <Text style={styles.logo}>movi.</Text>
+      <Text style={styles.tagline}>{strings.intro.tagline}</Text>
+    </View>
+  );
+}
+
+function DarkField({ label, ...input }: TextInputProps & { label: string }) {
+  const [focused, setFocused] = useState(false);
+  return (
+    <View style={{ gap: 8 }}>
+      <Text style={styles.fieldLabel}>{label}</Text>
+      <TextInput
+        placeholderTextColor={C.faint}
+        selectionColor={C.text}
+        {...input}
+        onFocus={(e) => {
+          setFocused(true);
+          input.onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setFocused(false);
+          input.onBlur?.(e);
+        }}
+        accessibilityLabel={label}
+        style={[styles.input, focused && { borderColor: C.muted }]}
+      />
+    </View>
+  );
+}
+
+type BtnProps = { label: string; onPress: () => void; disabled?: boolean; icon?: React.ReactNode; style?: object };
+
+function WhiteButton({ label, onPress, disabled, icon, style }: BtnProps) {
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
       disabled={disabled}
-      style={({ pressed }) => [styles.google, { opacity: disabled ? 0.5 : pressed ? 0.8 : 1 }]}
+      style={({ pressed }) => [styles.btn, styles.white, { opacity: disabled ? 0.5 : pressed ? 0.85 : 1 }, style]}
     >
-      <Svg width={20} height={20} viewBox="0 0 48 48">
-        <Path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-        <Path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-        <Path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-        <Path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
-      </Svg>
-      <T style={styles.googleText}>{s.google}</T>
+      {icon}
+      <Text style={[styles.btnText, { color: '#000000' }]}>{label}</Text>
     </Pressable>
   );
 }
 
+function DarkButton({ label, onPress, disabled }: BtnProps) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      disabled={disabled}
+      style={({ pressed }) => [styles.btn, styles.dark, { opacity: disabled ? 0.5 : pressed ? 0.75 : 1 }]}
+    >
+      <Text style={[styles.btnText, { color: C.text }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+function TextLink({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} hitSlop={8} style={{ alignSelf: 'center', paddingVertical: 4 }}>
+      <Text style={styles.link}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** "G" colorido do Google (padrão visual exigido pelo Google). */
+function GoogleG() {
+  return (
+    <Svg width={18} height={18} viewBox="0 0 48 48">
+      <Path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+      <Path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+      <Path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+      <Path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+    </Svg>
+  );
+}
+
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  content: { flexGrow: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.lg },
-  brand: { alignItems: 'center', gap: spacing.sm, marginBottom: spacing.lg },
-  logo: { fontSize: 48, letterSpacing: -1.5 },
-  center: { textAlign: 'center' },
-  orRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  orLine: { flex: 1, height: 1, backgroundColor: colors.border },
-  google: {
+  screen: { flex: 1, backgroundColor: C.bg },
+  symbolWrap: { position: 'absolute', top: 40, left: 0, right: 0, alignItems: 'center' },
+  start: { flex: 1, justifyContent: 'flex-end', paddingHorizontal: 24, paddingBottom: 12, gap: 40 },
+  brand: { alignItems: 'center', gap: 10 },
+  logo: { fontFamily: fonts.black, fontSize: 60, letterSpacing: -2.2, color: C.text, includeFontPadding: false },
+  tagline: { fontFamily: fonts.semibold, fontSize: 11, letterSpacing: 3, color: C.muted, textTransform: 'uppercase' },
+  buttons: { gap: 12 },
+  btn: { height: 52, borderRadius: 26, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  white: { backgroundColor: '#FFFFFF' },
+  dark: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border },
+  btnText: { fontFamily: fonts.semibold, fontSize: 16 },
+  terms: { fontFamily: fonts.regular, fontSize: 11, lineHeight: 16, color: C.faint, textAlign: 'center', marginTop: 6 },
+  form: { flexGrow: 1, padding: 24, paddingTop: 8, gap: 18 },
+  backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  title: { fontFamily: fonts.black, fontSize: 34, letterSpacing: -1.2, color: C.text },
+  hint: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 21, color: C.muted },
+  fieldLabel: { fontFamily: fonts.semibold, fontSize: 11, letterSpacing: 1.5, color: C.muted, textTransform: 'uppercase' },
+  input: {
     height: 52,
-    borderRadius: radius.md,
+    borderRadius: 14,
+    backgroundColor: C.card,
     borderWidth: 1,
-    borderColor: colors.borderStrong,
-    backgroundColor: colors.surface,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.md,
+    borderColor: C.border,
+    paddingHorizontal: 16,
+    color: C.text,
+    fontFamily: fonts.medium,
+    fontSize: 16,
   },
-  googleText: { fontFamily: fonts.semibold, fontSize: 16, color: colors.text },
+  error: { fontFamily: fonts.medium, fontSize: 14, color: C.danger },
+  link: { fontFamily: fonts.semibold, fontSize: 15, color: C.text },
 });

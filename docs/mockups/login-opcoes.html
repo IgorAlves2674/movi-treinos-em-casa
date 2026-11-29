@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Movi — opções de tela de login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #2a2a2a; font-family: Inter, system-ui, sans-serif; padding: 28px; }
+  .row { display: flex; gap: 28px; justify-content: center; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .label { color: #ddd; font-weight: 700; font-size: 16px; }
+  .phone { width: 300px; height: 640px; border-radius: 44px; background: #000; position: relative; overflow: hidden; border: 6px solid #111; box-shadow: 0 0 0 1px #444; }
+  .status { position: absolute; top: 14px; left: 26px; right: 26px; display: flex; justify-content: space-between; color: #fff; font-size: 12px; font-weight: 600; z-index: 5; }
+  .island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 90px; height: 26px; border-radius: 20px; background: #000; z-index: 6; }
+  .bg { position: absolute; inset: 0; }
+  .brand { position: absolute; left: 0; right: 0; top: 352px; text-align: center; color: #fff; z-index: 4; }
+  .logo { font-weight: 900; font-size: 54px; letter-spacing: -2px; line-height: 1; }
+  .tag { margin-top: 10px; font-size: 10px; letter-spacing: 3px; color: #8e8e93; font-weight: 600; text-transform: uppercase; }
+  .buttons { position: absolute; left: 22px; right: 22px; bottom: 38px; display: flex; flex-direction: column; gap: 10px; z-index: 4; }
+  .btn { height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 14px; }
+  .white { background: #fff; color: #000; }
+  .dark { background: #1c1c1e; color: #fff; border: 1px solid #2c2c2e; }
+  .terms { text-align: center; color: #636366; font-size: 9.5px; margin-top: 4px; line-height: 1.4; }
+
+  /* 1. Amanhecer */
+  .dawn { background:
+      radial-gradient(ellipse 60% 22% at 50% 41%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%),
+      radial-gradient(ellipse 120% 40% at 50% 44%, rgba(255,255,255,.10), rgba(255,255,255,0) 70%),
+      #000; }
+  .arc { position: absolute; left: -60%; right: -60%; top: 258px; height: 700px; border-radius: 50%; background: #000;
+         box-shadow: 0 -1px 0 0 rgba(255,255,255,.9), 0 -6px 18px -2px rgba(255,255,255,.35), 0 -30px 70px -10px rgba(255,255,255,.18); }
+  .sun { position: absolute; left: 50%; top: 250px; width: 140px; height: 18px; transform: translateX(-50%); border-radius: 50%;
+         background: radial-gradient(ellipse at center, #fff 0%, rgba(255,255,255,.6) 35%, rgba(255,255,255,0) 70%); filter: blur(2px); }
+  .stars i { position: absolute; width: 1.5px; height: 1.5px; background: #fff; border-radius: 50%; opacity: .5; }
+
+  /* 2. Ondas */
+  .waves svg { position: absolute; left: 0; top: 70px; width: 100%; height: 300px; }
+
+  /* 3. Pulso */
+  .pulse .ring { position: absolute; left: 50%; top: 205px; border-radius: 50%; border: 1px solid #fff; transform: translate(-50%,-50%); }
+
+  /* 4. Imagem */
+  .photo { position: absolute; inset: 0; background:
+      radial-gradient(ellipse 80% 55% at 50% 30%, rgba(255,255,255,.0), rgba(0,0,0,.0)),
+      #000; }
+  .photo .figure { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); width: 280px; height: 300px; opacity: .38; filter: blur(1.2px) grayscale(1); }
+  .photo .fade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.85) 62%, #000 72%); }
+</style>
+</head>
+<body>
+<div class="row">
+
+  <!-- 1 -->
+  <div class="col"><div class="label">1. Amanhecer</div>
+    <div class="phone"><div class="island"></div><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="bg dawn"><div class="stars" id="stars"></div><div class="arc"></div><div class="sun"></div></div>
+      <div class="brand"><div class="logo">movi.</div><div class="tag">Treinos em casa</div></div>
+      <div class="buttons"><div class="btn white"><b style="font-family:Arial;color:#4285F4">G</b>Continuar com Google</div><div class="btn dark">Continuar com e-mail</div><div class="terms">Ao continuar, você concorda com os Termos de uso<br>e a Política de privacidade.</div></div>
+    </div></div>
+
+  <!-- 2 -->
+  <div class="col"><div class="label">2. Ondas de movimento</div>
+    <div class="phone"><div class="island"></div><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="bg waves"><svg id="waves" viewBox="0 0 300 300" preserveAspectRatio="none"></svg></div>
+      <div class="brand"><div class="logo">movi.</div><div class="tag">Treinos em casa</div></div>
+      <div class="buttons"><div class="btn white"><b style="font-family:Arial;color:#4285F4">G</b>Continuar com Google</div><div class="btn dark">Continuar com e-mail</div><div class="terms">Ao continuar, você concorda com os Termos de uso<br>e a Política de privacidade.</div></div>
+    </div></div>
+
+  <!-- 3 -->
+  <div class="col"><div class="label">3. Pulso</div>
+    <div class="phone"><div class="island"></div><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="bg pulse" id="pulse"><div style="position:absolute;left:50%;top:205px;width:10px;height:10px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 30px 8px rgba(255,255,255,.35)"></div></div>
+      <div class="brand"><div class="logo">movi.</div><div class="tag">Treinos em casa</div></div>
+      <div class="buttons"><div class="btn white"><b style="font-family:Arial;color:#4285F4">G</b>Continuar com Google</div><div class="btn dark">Continuar com e-mail</div><div class="terms">Ao continuar, você concorda com os Termos de uso<br>e a Política de privacidade.</div></div>
+    </div></div>
+
+  <!-- 4 -->
+  <div class="col"><div class="label">4. Imagem de exercício</div>
+    <div class="phone"><div class="island"></div><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="photo">
+        <svg class="figure" viewBox="0 0 280 300" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="96" cy="70" r="22" fill="#fff" stroke="none"/>
+          <path d="M110 92 L150 160 L210 175"/><path d="M150 160 L160 230 L150 285"/><path d="M210 175 L232 240 L262 285"/>
+          <path d="M118 108 L70 140 L58 200"/><path d="M128 118 L90 165 L110 210"/>
+          <line x1="30" y1="200" x2="140" y2="210" stroke-width="8"/><rect x="18" y="182" width="16" height="40" rx="3" fill="#fff" stroke="none"/><rect x="136" y="192" width="16" height="40" rx="3" fill="#fff" stroke="none"/>
+        </svg>
+        <div class="fade"></div></div>
+      <div class="brand"><div class="logo">movi.</div><div class="tag">Treinos em casa</div></div>
+      <div class="buttons"><div class="btn white"><b style="font-family:Arial;color:#4285F4">G</b>Continuar com Google</div><div class="btn dark">Continuar com e-mail</div><div class="terms">Ao continuar, você concorda com os Termos de uso<br>e a Política de privacidade.</div></div>
+    </div></div>
+
+</div>
+<script>
+  const st = document.getElementById('stars');
+  for (let i = 0; i < 40; i++) { const s = document.createElement('i'); s.style.left = (Math.sin(i*12.9898)*43758 % 1 + 1) % 1 * 100 + '%'; s.style.top = ((Math.sin(i*78.233)*43758 % 1 + 1) % 1) * 230 + 'px'; s.style.opacity = .15 + (i % 5) * .1; st.appendChild(s); }
+  const w = document.getElementById('waves'); let h = '';
+  for (let k = 0; k < 14; k++) { let d = ''; for (let x = 0; x <= 300; x += 5) { const y = 60 + k*15 + Math.sin(x/38 + k*.35)*18 + Math.sin(x/17 + k)*4; d += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1); }
+    h += `<path d="${d}" stroke="#fff" stroke-width="1" fill="none" opacity="${(0.08 + 0.5*Math.sin(Math.PI*k/13)).toFixed(2)}"/>`; }
+  w.innerHTML = h;
+  const p = document.getElementById('pulse');
+  [40, 80, 125, 175, 230, 290].forEach((r, i) => { const d = document.createElement('div'); d.className = 'ring'; d.style.width = d.style.height = r*2 + 'px'; d.style.opacity = (0.55 - i*0.085).toFixed(2); p.appendChild(d); });
+</script>
+</body>
+</html>
