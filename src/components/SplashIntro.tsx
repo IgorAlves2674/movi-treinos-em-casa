@@ -11,7 +11,8 @@ const native = true;
 /**
  * Abertura do app: as letras de "movi" sobem uma a uma, o ponto "cai" no lugar
  * e a frase aparece. Fica por cima do app enquanto ele carrega (`ready`) e some
- * com um fade. Só na abertura (o componente vive no layout raiz).
+ * com um fade (~4 s no total). Só quando o app abre do zero: voltar de outro
+ * app não mostra de novo (o componente vive no layout raiz e não remonta).
  */
 export function SplashIntro({ ready }: { ready: boolean }) {
   const [letters] = useState(() => LETTERS.map(() => new Animated.Value(0)));
@@ -23,22 +24,22 @@ export function SplashIntro({ ready }: { ready: boolean }) {
 
   useEffect(() => {
     Animated.sequence([
-      Animated.delay(120),
+      Animated.delay(250),
       Animated.stagger(
-        70,
+        160,
         letters.map((v) =>
-          Animated.timing(v, { toValue: 1, duration: 420, easing: Easing.out(Easing.cubic), useNativeDriver: native }),
+          Animated.timing(v, { toValue: 1, duration: 700, easing: Easing.out(Easing.cubic), useNativeDriver: native }),
         ),
       ),
-      Animated.timing(dot, { toValue: 1, duration: 360, easing: Easing.out(Easing.back(2.2)), useNativeDriver: native }),
-      Animated.timing(tagline, { toValue: 1, duration: 320, easing: Easing.out(Easing.quad), useNativeDriver: native }),
-      Animated.delay(450),
+      Animated.timing(dot, { toValue: 1, duration: 550, easing: Easing.out(Easing.back(2.2)), useNativeDriver: native }),
+      Animated.timing(tagline, { toValue: 1, duration: 500, easing: Easing.out(Easing.quad), useNativeDriver: native }),
+      Animated.delay(1000),
     ]).start(() => setIntroDone(true));
   }, [letters, dot, tagline]);
 
   useEffect(() => {
     if (!introDone || !ready) return;
-    Animated.timing(exit, { toValue: 1, duration: 380, easing: Easing.in(Easing.quad), useNativeDriver: native }).start(() =>
+    Animated.timing(exit, { toValue: 1, duration: 550, easing: Easing.in(Easing.quad), useNativeDriver: native }).start(() =>
       setGone(true),
     );
   }, [introDone, ready, exit]);
