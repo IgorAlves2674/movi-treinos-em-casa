@@ -25,6 +25,9 @@ export const ptBR = {
     ],
     today: 'Hoje',
   },
+  intro: {
+    tagline: 'Treinos em casa',
+  },
   login: {
     tagline: 'Treinos de corpo inteiro em casa, montados para você.',
     google: 'Continuar com Google',

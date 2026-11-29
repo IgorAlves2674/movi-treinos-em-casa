@@ -4,6 +4,7 @@ import {
   Inter_600SemiBold,
   Inter_700Bold,
   Inter_800ExtraBold,
+  Inter_900Black,
   useFonts,
 } from '@expo-google-fonts/inter';
 import { Stack } from 'expo-router';
@@ -13,6 +14,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { SplashIntro } from '@/components/SplashIntro';
 import { migrateDbIfNeeded } from '@/db/migrations';
 import { AuthProvider, useAuth } from '@/sync/AuthProvider';
 import { SyncProvider } from '@/sync/SyncProvider';
@@ -27,6 +29,7 @@ export default function RootLayout() {
     Inter_600SemiBold,
     Inter_700Bold,
     Inter_800ExtraBold,
+    Inter_900Black,
   });
 
   useEffect(() => {
@@ -42,11 +45,18 @@ export default function RootLayout() {
           <SyncProvider>
             <StatusBar style="dark" />
             <AppStack />
+            <Intro />
           </SyncProvider>
         </AuthProvider>
       </SQLiteProvider>
     </SafeAreaProvider>
   );
+}
+
+/** Abertura animada; some quando o login já foi conferido. */
+function Intro() {
+  const { status } = useAuth();
+  return <SplashIntro ready={status !== 'loading'} />;
 }
 
 /**
