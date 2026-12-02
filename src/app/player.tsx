@@ -5,12 +5,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { FigureView } from '@/components/figure/FigureView';
+import { ExerciseFigure, hasIllustration } from '@/components/ExerciseFigure';
 import { Stepper } from '@/components/Stepper';
 import { ViewSelector } from '@/components/figure/ViewSelector';
 import { ProgressBar } from '@/components/form';
 import { Card, PrimaryButton, SecondaryButton, T } from '@/components/ui';
-import { animacaoDoBoneco, getExercicio } from '@/content/exercises';
+import { getExercicio } from '@/content/exercises';
 import type { WorkoutSessionRow } from '@/db/tables';
 import type { FigureView as View3D } from '@/figure/types';
 import { useNow } from '@/hooks/useNow';
@@ -251,8 +251,10 @@ function Player({
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {shown && (
           <View style={{ gap: spacing.sm }}>
-            <FigureView anim={animacaoDoBoneco(shown)} view={shown.vistas.includes(view) ? view : shown.vistas[0]} />
-            <ViewSelector views={shown.vistas} value={shown.vistas.includes(view) ? view : shown.vistas[0]} onChange={setView} />
+            <ExerciseFigure exercise={shown} view={shown.vistas.includes(view) ? view : shown.vistas[0]} />
+            {!hasIllustration(shown.id) && (
+              <ViewSelector views={shown.vistas} value={shown.vistas.includes(view) ? view : shown.vistas[0]} onChange={setView} />
+            )}
           </View>
         )}
 

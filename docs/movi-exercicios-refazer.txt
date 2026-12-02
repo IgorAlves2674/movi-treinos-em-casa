@@ -1,0 +1,22 @@
+Refaça só as 7 ilustrações abaixo. Mantenha EXATAMENTE o mesmo personagem, traço, tons de cinza e fundo branco puro das outras. Sem texto, setas ou sombra no chão. PNG horizontal 1536 x 1024, com duas poses: começo à esquerda e fim à direita, separadas por um espaço branco, sem encostar uma na outra. Mesma câmera, mesmo tamanho e mesmo personagem nas duas poses. Faça uma imagem por exercício, sem me perguntar nada.
+
+1 - bird_dog.png
+De perfil, virado para a direita. Começo: de quatro, mãos embaixo dos ombros e joelhos embaixo do quadril. Fim: braço e perna de LADOS OPOSTOS esticados na altura do tronco. O braço mais PERTO da câmera fica apoiado no chão e o braço de TRÁS (longe da câmera) estica à frente. A perna mais PERTO da câmera estica para trás e o joelho de TRÁS (longe da câmera) fica apoiado. O erro anterior foi esticar o braço e a perna do mesmo lado.
+
+2 - abdominal_bicicleta.png
+Deitado de barriga para cima, mãos atrás da cabeça, ombros e pés fora do chão. Começo: joelho DIREITO perto do peito, perna esquerda esticada, tronco girado levando o cotovelo ESQUERDO até o joelho direito. Fim: o contrário, joelho ESQUERDO perto do peito, perna direita esticada, tronco girado para o outro lado, levando o cotovelo DIREITO até o joelho esquerdo. O erro anterior foi o tronco não girar.
+
+3 - caminhada_esteira.png
+De perfil, andando na esteira. Começo: perna mais PERTO da câmera à frente, perna de trás atrás. Fim: as pernas TROCADAS, perna mais PERTO da câmera atrás e a outra à frente. Os braços também trocam: o braço à frente é sempre o do lado oposto ao da perna da frente. O erro anterior foi a mesma perna à frente nas duas poses.
+
+4 - eliptico.png
+De perfil, em pé no elíptico, segurando os braços móveis. Começo: pedal mais PERTO da câmera à frente e o outro atrás. Fim: pedais TROCADOS, o mais PERTO da câmera atrás e o outro à frente. Os braços também trocam: o braço que empurra à frente é o do lado oposto ao da perna da frente. O erro anterior foi as pernas não mudarem de lugar.
+
+5 - agachamento_salto.png
+De perfil em três quartos, virado para a direita. Começo: agachado, com os braços esticados para TRÁS do corpo. Fim: no ar, pernas esticadas e pés fora do chão, com os braços esticados para CIMA da cabeça. O erro anterior foi braços para baixo no salto.
+
+6 - pullover_halter.png
+De perfil, deitado de barriga para cima, joelhos dobrados e pés no chão, segurando UM halter com as duas mãos. Começo: braços para o teto, halter acima do peito. Fim: braços quase esticados levando o halter para trás da cabeça, sem encostar no chão. A CABEÇA deve aparecer inteira, com o mesmo tamanho e a mesma posição nas duas poses. O erro anterior foi a cabeça pequena e escondida entre os braços.
+
+7 - alongamento_posteriores.png
+De perfil, sentado no chão. As DUAS pernas juntas e esticadas à frente nas duas poses. Começo: tronco reto. Fim: tronco inclinado à frente, com as duas mãos em direção aos pés. O erro anterior foi uma perna dobrada.

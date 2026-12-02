@@ -24,6 +24,20 @@ export const colors = {
   danger: '#C2410C',
 } as const;
 
+/** Tema escuro, preto e branco (nova identidade). Já usado no login e no onboarding. */
+export const ink = {
+  bg: '#000000',
+  text: '#FFFFFF',
+  muted: '#8E8E93',
+  faint: '#636366',
+  ghost: '#161618', // número grande apagado atrás do título
+  card: '#1C1C1E',
+  cardActive: '#2C2C2E',
+  border: '#2C2C2E',
+  line: '#48484A',
+  danger: '#FF6B5E',
+} as const;
+
 export const fonts = {
   regular: 'Inter_400Regular',
   medium: 'Inter_500Medium',

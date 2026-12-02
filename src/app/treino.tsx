@@ -4,10 +4,10 @@ import { memo, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ExerciseInfoModal } from '@/components/ExerciseInfoModal';
-import { FigureView } from '@/components/figure/FigureView';
+import { ExerciseFigure } from '@/components/ExerciseFigure';
 import { InfoIcon, SwapIcon } from '@/components/icons';
 import { Card, PrimaryButton, Screen, SecondaryButton, T } from '@/components/ui';
-import { animacaoDoBoneco, getExercicio } from '@/content/exercises';
+import { getExercicio } from '@/content/exercises';
 import { fmt, strings } from '@/i18n';
 import { formatDecimal } from '@/lib/dates';
 import { useProfile } from '@/profile/useProfile';
@@ -196,12 +196,11 @@ const ExerciseRow = memo(function ExerciseRow({
   onSwap?: () => void;
 }) {
   const e = getExercicio(exerciseId);
-  const anim = useMemo(() => (e ? animacaoDoBoneco(e) : null), [e]);
-  if (!e || !anim) return null;
+  if (!e) return null;
   return (
     <View style={styles.row}>
       <Pressable onPress={onInfo} style={{ width: compact ? 56 : 76 }} accessibilityLabel={s.info}>
-        <FigureView anim={anim} view={e.vistas[0]} frozenAt={0.4} style={{ borderRadius: radius.sm }} />
+        <ExerciseFigure exercise={e} still style={{ borderRadius: radius.sm }} />
       </Pressable>
       <Pressable onPress={onInfo} style={{ flex: 1, gap: 2 }}>
         <T variant={compact ? 'body' : 'label'} numberOfLines={2}>

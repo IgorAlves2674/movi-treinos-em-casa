@@ -3,11 +3,11 @@ import { memo, useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { ExerciseInfoModal } from '@/components/ExerciseInfoModal';
-import { FigureView } from '@/components/figure/FigureView';
+import { ExerciseFigure } from '@/components/ExerciseFigure';
 import { CheckRow, Chip } from '@/components/form';
 import { ChevronRightIcon } from '@/components/icons';
 import { T } from '@/components/ui';
-import { animacaoDoBoneco, EXERCICIOS, type Exercicio } from '@/content/exercises';
+import { EXERCICIOS, type Exercicio } from '@/content/exercises';
 import { rotuloEquipamentos } from '@/content/exercises/labels';
 import { fmt, strings } from '@/i18n';
 import { useProfile } from '@/profile/useProfile';
@@ -122,7 +122,6 @@ export default function LibraryScreen() {
 }
 
 const Row = memo(function Row({ exercise: e, onPress }: { exercise: Exercicio; onPress: (id: string) => void }) {
-  const anim = useMemo(() => animacaoDoBoneco(e), [e]);
   return (
     <Pressable
       accessibilityRole="button"
@@ -130,7 +129,7 @@ const Row = memo(function Row({ exercise: e, onPress }: { exercise: Exercicio; o
       style={({ pressed }) => [styles.row, pressed && { opacity: 0.7 }]}
     >
       <View style={{ width: 72 }}>
-        <FigureView anim={anim} view={e.vistas[0]} frozenAt={0.4} style={{ borderRadius: radius.sm }} />
+        <ExerciseFigure exercise={e} still style={{ borderRadius: radius.sm }} />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <T variant="label" numberOfLines={2}>

@@ -1,14 +1,14 @@
 import { Stack, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { FigureView } from '@/components/figure/FigureView';
+import { ExerciseFigure } from '@/components/ExerciseFigure';
 import { ProgressBar } from '@/components/form';
 import { Stepper } from '@/components/Stepper';
 import { Card, PrimaryButton, SecondaryButton, T } from '@/components/ui';
-import { animacaoDoBoneco, getExercicio } from '@/content/exercises';
+import { getExercicio } from '@/content/exercises';
 import type { MonthlyTestRow } from '@/db/tables';
 import { useNow } from '@/hooks/useNow';
 import { fmt, formatLongDate, strings } from '@/i18n';
@@ -60,7 +60,6 @@ export default function MonthlyTestScreen() {
   }
 
   const figure = stage < 3 ? getExercicio(FIGURES[stage]) : undefined;
-  const anim = useMemo(() => (figure ? animacaoDoBoneco(figure) : null), [figure]);
 
   return (
     <SafeAreaView style={styles.screen} edges={['bottom']}>
@@ -74,7 +73,7 @@ export default function MonthlyTestScreen() {
                 {fmt(s.stepOf, { n: stage + 1 })}
               </T>
             </View>
-            {anim && <FigureView anim={anim} view={anim.views[0]} />}
+            {figure && <ExerciseFigure exercise={figure} />}
             {stage === 0 && (
               <Pushups value={result.pushups} onChange={(n) => set({ pushups: n })} />
             )}

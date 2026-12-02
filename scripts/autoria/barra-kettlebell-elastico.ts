@@ -395,7 +395,7 @@ add({
     vistas: ['frente', 'lateral'],
     animacao: anim(3200, { kettlebell: 'both', kettlebellHang: 'up' }, kf({ ...st, ...front }, { ...st, ...side('left') }, { ...st, ...back }, { ...st, ...side('right') }), ['deltoides']),
     passo_a_passo: [
-      'Em pé, segure o kettlebell de cabeça para baixo pelas laterais da alça, na frente do peito.',
+      'Em pé, segure o kettlebell com as duas mãos, na frente do peito.',
       'Passe o kettlebell em volta da cabeça, bem perto dela, até voltar à frente.',
       'Mantenha o abdômen firme e o tronco parado.',
       'Alterne o sentido a cada volta.',

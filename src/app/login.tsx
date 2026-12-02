@@ -13,9 +13,11 @@ import {
   View,
   type TextInputProps,
 } from 'react-native';
+import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
+import { EyeIcon } from '@/components/icons';
 import { MoviSymbol } from '@/components/MoviSymbol';
 import { fmt, strings } from '@/i18n';
 import {
@@ -131,7 +133,14 @@ export default function LoginScreen() {
               <WhiteButton disabled={busy} onPress={() => run(signInWithGoogle)} icon={<GoogleG />} label={s.google} />
               <DarkButton disabled={busy} onPress={() => go('signin')} label={s.emailButton} />
               {error && <Text style={[styles.error, { textAlign: 'center' }]}>{error}</Text>}
-              <Text style={styles.terms}>{s.terms}</Text>
+              <View style={styles.legal}>
+                <Pressable accessibilityRole="link" hitSlop={8} onPress={() => router.push('/privacidade')}>
+                  <Text style={styles.legalText}>{s.privacyLink}</Text>
+                </Pressable>
+                <Pressable accessibilityRole="link" hitSlop={8} onPress={() => router.push('/termos')}>
+                  <Text style={styles.legalText}>{s.termsLink}</Text>
+                </Pressable>
+              </View>
             </View>
           </View>
         ) : (
@@ -192,7 +201,7 @@ export default function LoginScreen() {
                   label={mode === 'signin' ? s.password : fmt(mode === 'signup' ? s.passwordNew : s.newPassword, { n: MIN_PASSWORD })}
                   value={password}
                   onChangeText={setPassword}
-                  secureTextEntry
+                  secret
                   autoCapitalize="none"
                   autoCorrect={false}
                   autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
@@ -248,17 +257,20 @@ function Backdrop({ compact }: { compact: boolean }) {
         </Defs>
         <Rect width="100%" height="100%" fill="url(#glow)" />
       </Svg>
-      <Animated.View
-        style={[
-          styles.symbolWrap,
-          {
-            opacity: anim.interpolate({ inputRange: [0, 1], outputRange: [0, compact ? 0.07 : 0.22] }),
-            transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }) }],
-          },
-        ]}
-      >
-        <MoviSymbol size={360} />
-      </Animated.View>
+      {/* O boneco só aparece na tela inicial; nos formulários ele atrapalha a leitura */}
+      {!compact && (
+        <Animated.View
+          style={[
+            styles.symbolWrap,
+            {
+              opacity: anim.interpolate({ inputRange: [0, 1], outputRange: [0, 0.22] }),
+              transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }) }],
+            },
+          ]}
+        >
+          <MoviSymbol size={360} />
+        </Animated.View>
+      )}
       <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
@@ -282,26 +294,42 @@ function Brand() {
   );
 }
 
-function DarkField({ label, ...input }: TextInputProps & { label: string }) {
+/** Campo escuro. `secret`: senha, oculta por padrão, com o olho para mostrar. */
+function DarkField({ label, secret = false, ...input }: TextInputProps & { label: string; secret?: boolean }) {
   const [focused, setFocused] = useState(false);
+  const [shown, setShown] = useState(false);
   return (
     <View style={{ gap: 8 }}>
       <Text style={styles.fieldLabel}>{label}</Text>
-      <TextInput
-        placeholderTextColor={C.faint}
-        selectionColor={C.text}
-        {...input}
-        onFocus={(e) => {
-          setFocused(true);
-          input.onFocus?.(e);
-        }}
-        onBlur={(e) => {
-          setFocused(false);
-          input.onBlur?.(e);
-        }}
-        accessibilityLabel={label}
-        style={[styles.input, focused && { borderColor: C.muted }]}
-      />
+      <View>
+        <TextInput
+          secureTextEntry={secret && !shown}
+          placeholderTextColor={C.faint}
+          selectionColor={C.text}
+          {...input}
+          onFocus={(e) => {
+            setFocused(true);
+            input.onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setFocused(false);
+            input.onBlur?.(e);
+          }}
+          accessibilityLabel={label}
+          style={[styles.input, secret && { paddingRight: 52 }, focused && { borderColor: C.muted }]}
+        />
+        {secret && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={shown ? s.hidePassword : s.showPassword}
+            onPress={() => setShown(!shown)}
+            hitSlop={8}
+            style={({ pressed }) => [styles.eye, { opacity: pressed ? 0.6 : 1 }]}
+          >
+            <EyeIcon color={C.muted} off={shown} />
+          </Pressable>
+        )}
+      </View>
     </View>
   );
 }
@@ -367,7 +395,8 @@ const styles = StyleSheet.create({
   white: { backgroundColor: '#FFFFFF' },
   dark: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border },
   btnText: { fontFamily: fonts.semibold, fontSize: 16 },
-  terms: { fontFamily: fonts.regular, fontSize: 11, lineHeight: 16, color: C.faint, textAlign: 'center', marginTop: 6 },
+  legal: { flexDirection: 'row', justifyContent: 'center', gap: 28, marginTop: 10 },
+  legalText: { fontFamily: fonts.regular, fontSize: 12, color: C.faint },
   form: { flexGrow: 1, padding: 24, paddingTop: 8, gap: 18 },
   backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   title: { fontFamily: fonts.black, fontSize: 34, letterSpacing: -1.2, color: C.text },
@@ -384,6 +413,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 16,
   },
+  eye: { position: 'absolute', right: 0, top: 0, bottom: 0, width: 52, alignItems: 'center', justifyContent: 'center' },
   error: { fontFamily: fonts.medium, fontSize: 14, color: C.danger },
   link: { fontFamily: fonts.semibold, fontSize: 15, color: C.text },
 });

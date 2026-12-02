@@ -160,3 +160,20 @@ export function SwapIcon({ color = colors.primary, size = 20 }: IconProps) {
     </Svg>
   );
 }
+
+/** Olho para mostrar a senha; `off` = riscado (senha visível, toque para ocultar). */
+export function EyeIcon({ color = colors.text, size = 22, off = false }: IconProps & { off?: boolean }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path
+        d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"
+        fill="none"
+        stroke={color}
+        strokeWidth={1.8}
+        strokeLinejoin="round"
+      />
+      <Circle cx={12} cy={12} r={3} fill="none" stroke={color} strokeWidth={1.8} />
+      {off && <Path d="M4 4l16 16" stroke={color} strokeWidth={1.8} strokeLinecap="round" />}
+    </Svg>
+  );
+}

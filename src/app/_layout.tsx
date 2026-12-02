@@ -91,13 +91,13 @@ function AppStack() {
         <Stack.Screen name="biblioteca" />
         <Stack.Screen name="configuracoes" />
         <Stack.Screen name="ajuda" />
-        <Stack.Screen name="termos" />
-        <Stack.Screen name="boneco-teste" />
-        <Stack.Screen name="boneco-3d" />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="login" options={{ headerShown: false }} />
       </Stack.Protected>
+      {/* Abríveis com ou sem login (links da tela de entrada) */}
+      <Stack.Screen name="termos" />
+      <Stack.Screen name="privacidade" />
     </Stack>
   );
 }

@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { FigureView } from '@/components/figure/FigureView';
+import { ExerciseFigure, hasIllustration } from '@/components/ExerciseFigure';
 import { ViewSelector } from '@/components/figure/ViewSelector';
 import { Card, T } from '@/components/ui';
-import { animacaoDoBoneco, getExercicio } from '@/content/exercises';
+import { getExercicio } from '@/content/exercises';
 import { rotuloEquipamentos } from '@/content/exercises/labels';
 import type { FigureView as View3D } from '@/figure/types';
 import { fmt, strings } from '@/i18n';
@@ -25,9 +25,8 @@ export function ExerciseInfoModal({ exerciseId, onClose }: { exerciseId: string 
 
 function Content({ exerciseId, onClose }: { exerciseId: string; onClose: () => void }) {
   const e = getExercicio(exerciseId);
-  const anim = useMemo(() => (e ? animacaoDoBoneco(e) : null), [e]);
   const [view, setView] = useState<View3D>(e?.vistas[0] ?? 'lateral');
-  if (!e || !anim) return null;
+  if (!e) return null;
   const s = strings.exercise;
   const info = strings.exerciseInfo;
   return (
@@ -43,8 +42,8 @@ function Content({ exerciseId, onClose }: { exerciseId: string; onClose: () => v
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={styles.content}>
-        <FigureView anim={anim} view={view} />
-        <ViewSelector views={e.vistas} value={view} onChange={setView} />
+        <ExerciseFigure exercise={e} view={view} />
+        {!hasIllustration(e.id) && <ViewSelector views={e.vistas} value={view} onChange={setView} />}
         <View style={{ gap: 4 }}>
           <T variant="label" color={colors.primary}>
             {s.muscles[e.musculo_principal]}
