@@ -63,7 +63,7 @@ function Content({ exerciseId, onClose }: { exerciseId: string; onClose: () => v
           {e.passo_a_passo.map((p, i) => (
             <View key={i} style={styles.stepRow}>
               <View style={styles.stepNum}>
-                <T variant="caption" color={colors.textOnDark} style={{ fontWeight: '700' }}>
+                <T variant="caption" color={colors.onPrimary} style={{ fontWeight: '700' }}>
                   {i + 1}
                 </T>
               </View>

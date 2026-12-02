@@ -18,7 +18,7 @@ import { SplashIntro } from '@/components/SplashIntro';
 import { migrateDbIfNeeded } from '@/db/migrations';
 import { AuthProvider, useAuth } from '@/sync/AuthProvider';
 import { SyncProvider } from '@/sync/SyncProvider';
-import { colors, fonts } from '@/theme';
+import { colors, fonts, ink } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -43,7 +43,7 @@ export default function RootLayout() {
       <SQLiteProvider databaseName="movi.db" onInit={migrateDbIfNeeded}>
         <AuthProvider>
           <SyncProvider>
-            <StatusBar style="dark" />
+            <StatusBar style="light" />
             <AppStack />
             <Intro />
           </SyncProvider>
@@ -58,6 +58,9 @@ function Intro() {
   const { status } = useAuth();
   return <SplashIntro ready={status !== 'loading'} />;
 }
+
+// Entrar e sair da conta: fade sobre fundo preto.
+const afterLogin = { animation: 'fade', contentStyle: { backgroundColor: ink.bg } } as const;
 
 /**
  * Telas do app. Sem login, só a tela de login fica disponível; com login, o app
@@ -80,8 +83,9 @@ function AppStack() {
       }}
     >
       <Stack.Protected guard={signedIn}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
+        {/* Depois do login: entra com fade sobre fundo preto (sem a tela branca deslizando). */}
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, ...afterLogin }} />
+        <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false, ...afterLogin }} />
         <Stack.Screen name="player" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="fim-treino" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="treino" />
@@ -93,7 +97,7 @@ function AppStack() {
         <Stack.Screen name="ajuda" />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>
-        <Stack.Screen name="login" options={{ headerShown: false }} />
+        <Stack.Screen name="login" options={{ headerShown: false, ...afterLogin }} />
       </Stack.Protected>
       {/* Abríveis com ou sem login (links da tela de entrada) */}
       <Stack.Screen name="termos" />

@@ -1,30 +1,32 @@
-// Tema claro do Movi (único tema na v1). Valores tirados do protótipo da tela inicial.
+// Tema do Movi: escuro, preto e branco (identidade inspirada no Freya). O branco é
+// o destaque: botões principais brancos com texto preto, seleção em branco.
 export const colors = {
-  primary: '#0F7A58', // botões e textos de destaque
-  primaryDark: '#0B5F44',
-  primarySoft: '#E4F4EE', // fundo de ícones em destaque
-  primaryOnDark: '#7FE0BE', // texto verde sobre fundo escuro
-  muscle: '#1D9E75', // músculo em destaque no boneco
-  figure: '#6B6866', // corpo do boneco
+  primary: '#FFFFFF', // botões, seleção e textos de destaque
+  primaryDark: '#E5E5EA',
+  primarySoft: '#2C2C2E', // fundo de ícones e botões secundários
+  primaryOnDark: '#FFFFFF',
+  onPrimary: '#000000', // texto e ícones sobre o destaque branco
+  muscle: '#1D9E75', // músculo em destaque no boneco (reserva, sem uso hoje)
+  figure: '#6B6866', // corpo do boneco (reserva)
 
-  background: '#F5F6F4',
-  surface: '#FFFFFF',
-  surfaceMuted: '#EEF0ED',
-  border: '#E6E8E5',
-  borderStrong: '#E3E5E2',
+  background: '#000000',
+  surface: '#1C1C1E',
+  surfaceMuted: '#2C2C2E',
+  border: '#2C2C2E',
+  borderStrong: '#48484A',
 
-  text: '#16181A',
-  textSecondary: '#5F646A',
+  text: '#FFFFFF',
+  textSecondary: '#8E8E93',
   textOnDark: '#FFFFFF',
   textOnDarkSecondary: '#C9CDD1',
 
-  dark: '#16181A', // card "Treino de hoje"
-  darkChip: '#2A2D30',
+  dark: '#1C1C1E',
+  darkChip: '#2C2C2E',
 
-  danger: '#C2410C',
+  danger: '#FF6B5E',
 } as const;
 
-/** Tema escuro, preto e branco (nova identidade). Já usado no login e no onboarding. */
+/** Os mesmos tons, com nomes curtos (login, onboarding e Início). */
 export const ink = {
   bg: '#000000',
   text: '#FFFFFF',
@@ -52,14 +54,14 @@ export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24 } as cons
 export const radius = { sm: 12, md: 14, lg: 18, xl: 22, pill: 999 } as const;
 
 export const type = {
-  logo: { fontFamily: fonts.extrabold, fontSize: 26, letterSpacing: -0.5 },
-  h1: { fontFamily: fonts.bold, fontSize: 26, letterSpacing: -0.4 },
-  h2: { fontFamily: fonts.bold, fontSize: 22, letterSpacing: -0.3 },
+  logo: { fontFamily: fonts.black, fontSize: 28, letterSpacing: -1 },
+  h1: { fontFamily: fonts.black, fontSize: 30, letterSpacing: -1.1 },
+  h2: { fontFamily: fonts.extrabold, fontSize: 22, letterSpacing: -0.6 },
   title: { fontFamily: fonts.semibold, fontSize: 15 },
   body: { fontFamily: fonts.regular, fontSize: 14 },
   label: { fontFamily: fonts.semibold, fontSize: 14 },
   caption: { fontFamily: fonts.regular, fontSize: 12 },
-  overline: { fontFamily: fonts.semibold, fontSize: 12, letterSpacing: 0.3 },
+  overline: { fontFamily: fonts.semibold, fontSize: 11, letterSpacing: 1.5, textTransform: 'uppercase' },
   button: { fontFamily: fonts.bold, fontSize: 16 },
 } as const;
 

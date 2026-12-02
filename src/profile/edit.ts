@@ -10,7 +10,21 @@ import { updateRow } from '@/db/repository';
 import type { ProfileRow } from '@/db/tables';
 import { REST, type RestTimes } from '@/workout/generator';
 
-import { EMPTY_ANSWERS, inRange, isStepValid, LIMITS, parseNumber, type OnboardingAnswers } from './onboarding';
+import {
+  ageOf,
+  birthDateFromIso,
+  birthDateToIso,
+  EMPTY_ANSWERS,
+  formatBirthDate,
+  inRange,
+  isBirthDateValid,
+  isStepValid,
+  isValidName,
+  LIMITS,
+  parseBirthDate,
+  parseNumber,
+  type OnboardingAnswers,
+} from './onboarding';
 
 export const SECTIONS = ['data', 'goal', 'level', 'routine', 'restrictions', 'equipment', 'rest'] as const;
 export type Section = (typeof SECTIONS)[number];
@@ -29,7 +43,10 @@ export function answersFromProfile(p: ProfileRow): OnboardingAnswers {
   return {
     ...EMPTY_ANSWERS,
     name: p.name,
-    age: String(p.age),
+    birthDate: (() => {
+      const b = birthDateFromIso(p.birth_date);
+      return b ? formatBirthDate(b) : '';
+    })(),
     height: numText(p.height_cm),
     sex: p.sex,
     goal: p.goal,
@@ -47,11 +64,10 @@ export function answersFromProfile(p: ProfileRow): OnboardingAnswers {
 /** A parte pode ser salva? */
 export function isSectionValid(section: Exclude<Section, 'rest'>, a: OnboardingAnswers): boolean {
   if (section === 'data') {
-    const age = parseNumber(a.age);
     return (
-      a.name.trim().length > 0 &&
-      inRange(age, LIMITS.age) &&
-      Number.isInteger(age) &&
+      isValidName(a.name) &&
+      a.sex !== null &&
+      isBirthDateValid(a) &&
       inRange(parseNumber(a.height), LIMITS.height)
     );
   }
@@ -63,7 +79,13 @@ function patchFor(section: Exclude<Section, 'rest'>, a: OnboardingAnswers): Reco
   const kg = (text: string, item: Equipamento) => (a.equipment.includes(item) ? parseNumber(text) : null);
   switch (section) {
     case 'data':
-      return { name: a.name.trim(), age: parseNumber(a.age)!, height_cm: parseNumber(a.height)!, sex: a.sex };
+      return {
+        name: a.name.trim().replace(/\s+/g, ' '),
+        birth_date: birthDateToIso(parseBirthDate(a.birthDate)!),
+        age: ageOf(a)!,
+        height_cm: parseNumber(a.height)!,
+        sex: a.sex,
+      };
     case 'goal':
       return { goal: a.goal! };
     case 'level':

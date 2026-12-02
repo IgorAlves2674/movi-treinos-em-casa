@@ -145,6 +145,10 @@ const MIGRATIONS: string[] = [
     value TEXT
   );
   `,
+  // 8: data de nascimento (a idade passa a ser calculada; "age" fica como cópia)
+  `
+  ALTER TABLE profiles ADD COLUMN birth_date TEXT;
+  `,
 ];
 
 export async function migrateDbIfNeeded(db: SQLiteDatabase): Promise<void> {

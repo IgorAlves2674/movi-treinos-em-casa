@@ -24,12 +24,20 @@ import type { Goal, Level, Sex } from '@/db/tables';
 import { fmt, strings } from '@/i18n';
 import { buzz } from '@/lib/buzz';
 import {
+  ageOf,
+  daysInMonth,
   EMPTY_ANSWERS,
+  formatBirthDate,
+  isBirthDateValid,
   isStepValid,
+  isUnderage,
+  isValidName,
   LIMITS,
+  parseBirthDate,
   parseNumber,
   saveOnboarding,
   type OnboardingAnswers,
+  type Ymd,
 } from '@/profile/onboarding';
 import { rangeError } from '@/profile/ProfileForms';
 import { useProfile } from '@/profile/useProfile';
@@ -39,12 +47,12 @@ const s = strings.onboarding;
 
 /**
  * Telas do onboarding, uma pergunta por tela (spec seção 4). As perguntas são as
- * mesmas do Perfil; "Seus dados" foi dividido em idade, peso e altura (roletas) e sexo.
+ * mesmas do Perfil; "Seus dados" foi dividido em data de nascimento, peso e altura (roletas) e sexo.
  */
 const SCREENS = [
   'welcome',
   'name',
-  'age',
+  'birth',
   'body',
   'sex',
   'goal',
@@ -57,14 +65,16 @@ const SCREENS = [
 type ScreenId = (typeof SCREENS)[number];
 
 /** Telas com roleta não rolam (a roleta já rola). */
-const FIXED: ScreenId[] = ['welcome', 'age', 'body'];
+const FIXED: ScreenId[] = ['welcome', 'birth', 'body'];
 
 function canContinue(screen: ScreenId, a: OnboardingAnswers): boolean {
   switch (screen) {
     case 'welcome':
-    case 'sex':
       return true;
-    case 'age':
+    case 'sex':
+      return a.sex !== null;
+    case 'birth':
+      return isBirthDateValid(a);
     case 'body':
       return isStepValid('data', a);
     default:
@@ -73,7 +83,12 @@ function canContinue(screen: ScreenId, a: OnboardingAnswers): boolean {
 }
 
 /** As roletas começam num valor comum; a pessoa ajusta. */
-const START: OnboardingAnswers = { ...EMPTY_ANSWERS, age: '30', weight: '70', height: '170' };
+const START: OnboardingAnswers = {
+  ...EMPTY_ANSWERS,
+  birthDate: formatBirthDate({ y: new Date().getFullYear() - 30, m: 1, d: 1 }),
+  weight: '70',
+  height: '170',
+};
 
 /**
  * Onboarding no tema escuro, preto e branco. Nada é gravado até a última tela
@@ -134,7 +149,7 @@ export default function OnboardingScreen() {
     <>
       {current === 'welcome' && <Welcome />}
       {current === 'name' && <NameScreen a={answers} set={set} onSubmit={next} n={step} />}
-      {current === 'age' && <AgeScreen a={answers} set={set} n={step} />}
+      {current === 'birth' && <BirthScreen a={answers} set={set} n={step} />}
       {current === 'body' && <BodyScreen a={answers} set={set} n={step} />}
       {current === 'sex' && <SexScreen a={answers} set={set} n={step} />}
       {current === 'goal' && <GoalScreen a={answers} set={set} n={step} />}
@@ -267,27 +282,60 @@ function NameScreen({ a, set, n, onSubmit }: Props & { onSubmit: () => void }) {
         maxLength={40}
         returnKeyType="next"
         onSubmitEditing={onSubmit}
+        error={a.name.trim() && !isValidName(a.name) ? s.name.invalid : null}
         autoFocus
       />
     </>
   );
 }
 
-function AgeScreen({ a, set, n }: Props) {
-  const d = s.data;
+function BirthScreen({ a, set, n }: Props) {
+  const b = s.birth;
+  const thisYear = new Date().getFullYear();
+  const date = parseBirthDate(a.birthDate) ?? { y: thisYear - 30, m: 1, d: 1 };
+  const maxDay = daysInMonth(date.y, date.m);
+  // Mudou o mês/ano e o dia não existe mais (ex.: 31 -> fevereiro): vai para o último dia.
+  const change = (patch: Partial<Ymd>) => {
+    const next = { ...date, ...patch };
+    set({ birthDate: formatBirthDate({ ...next, d: Math.min(next.d, daysInMonth(next.y, next.m)) }) });
+  };
+  const age = ageOf(a);
   return (
     <>
-      <Heading number={n} title={s.age.title} subtitle={s.age.subtitle} />
-      <View style={styles.wheelArea}>
-        <Wheel
-          label={d.age}
-          unit={d.ageUnit}
-          min={LIMITS.age[0]}
-          max={LIMITS.age[1]}
-          value={parseNumber(a.age) ?? 30}
-          onChange={(v) => set({ age: String(v) })}
-        />
+      <Heading number={n} title={b.title} subtitle={b.subtitle} />
+      <View style={[styles.wheelArea, { flexDirection: 'row' }]}>
+        <View style={styles.wheelCol}>
+          <Overline>{b.day}</Overline>
+          {/* key: a roleta do dia recomeça quando o mês muda de tamanho. */}
+          <Wheel key={maxDay} size="tiny" label={b.day} min={1} max={maxDay} value={date.d} onChange={(d) => change({ d })} />
+        </View>
+        <View style={styles.wheelCol}>
+          <Overline>{b.month}</Overline>
+          <Wheel
+            size="tiny"
+            label={b.month}
+            min={1}
+            max={12}
+            value={date.m}
+            format={(m) => b.months[m - 1]}
+            onChange={(m) => change({ m })}
+          />
+        </View>
+        <View style={[styles.wheelCol, { flex: 1.3 }]}>
+          <Overline>{b.year}</Overline>
+          <Wheel
+            size="tiny"
+            label={b.year}
+            min={thisYear - LIMITS.age[1]}
+            max={thisYear - LIMITS.age[0]}
+            value={date.y}
+            onChange={(y) => change({ y })}
+          />
+        </View>
       </View>
+      <Text style={[styles.ageLine, isUnderage(a) && { color: ink.danger }]}>
+        {isUnderage(a) ? s.data.underage : age !== null ? fmt(b.age, { n: age }) : ' '}
+      </Text>
     </>
   );
 }
@@ -338,7 +386,7 @@ function SexScreen({ a, set, n }: Props) {
             key={sex}
             label={o[sex]}
             selected={a.sex === sex}
-            onPress={() => set({ sex: a.sex === sex ? null : sex })}
+            onPress={() => set({ sex })}
           />
         ))}
       </View>
@@ -550,6 +598,7 @@ const styles = StyleSheet.create({
   barLabels: { flexDirection: 'row', gap: 8 },
   barLabel: { flex: 1, textAlign: 'center', fontFamily: fonts.semibold, fontSize: 12, color: ink.faint },
   wheelArea: { flex: 1, justifyContent: 'center' },
+  ageLine: { fontFamily: fonts.semibold, fontSize: 15, color: ink.muted, textAlign: 'center', marginBottom: 12 },
   wheelCol: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8 },
   daysCard: {
     flexDirection: 'row',

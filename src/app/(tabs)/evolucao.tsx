@@ -77,7 +77,7 @@ function StreakCard({ streak }: { streak: ReturnType<typeof streakOf> }) {
         <T variant="overline" color={colors.textSecondary}>
           {st.title.toUpperCase()}
         </T>
-        <T variant="h2">🔥 {weeks}</T>
+        <T variant="h2">{weeks}</T>
         {streak.days > 1 && (
           <T variant="caption" color={colors.textSecondary}>
             {fmt(st.days, { n: streak.days })}
@@ -218,7 +218,7 @@ function RecordsCard({ progress }: { progress: ExerciseProgress[] }) {
   const shown = all ? progress : progress.slice(0, 5);
   return (
     <Card style={{ gap: spacing.md }}>
-      <T variant="title">🏆 {r.title}</T>
+      <T variant="title">{r.title}</T>
       {progress.length === 0 ? (
         <T variant="body" color={colors.textSecondary}>
           {r.empty}

@@ -85,7 +85,7 @@ export function Chip({ label, selected, onPress }: { label: string; selected: bo
       onPress={onPress}
       style={({ pressed }) => [styles.chip, selected && styles.chipSelected, { opacity: pressed ? 0.85 : 1 }]}
     >
-      <T variant="label" color={selected ? colors.textOnDark : colors.text}>
+      <T variant="label" color={selected ? colors.onPrimary : colors.text}>
         {label}
       </T>
     </Pressable>

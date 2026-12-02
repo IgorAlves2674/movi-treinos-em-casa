@@ -1,40 +1,33 @@
 import { Redirect, Tabs } from 'expo-router';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ChartIcon, DumbbellIcon, HomeIcon, PersonIcon } from '@/components/icons';
-import { T } from '@/components/ui';
 import { strings } from '@/i18n';
 import { useProfile } from '@/profile/useProfile';
 import { useSync } from '@/sync/SyncProvider';
-import { colors, fonts, spacing } from '@/theme';
+import { colors, fonts, ink } from '@/theme';
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
   const { profile, loading } = useProfile();
   const { ready } = useSync();
-  if (loading) return null;
+  // Fundo preto já enquanto lê o perfil, para não piscar branco depois do login.
+  if (loading) return <Loading />;
   // Logo depois do login, o perfil pode ainda estar vindo do servidor.
-  if (!profile && !ready)
-    return (
-      <View style={styles.loading}>
-        <ActivityIndicator color={colors.primary} />
-        <T variant="body" color={colors.textSecondary}>
-          {strings.login.loadingData}
-        </T>
-      </View>
-    );
+  if (!profile && !ready) return <Loading message={strings.login.loadingData} />;
   // Sem onboarding concluído, o app abre no onboarding (spec seção 4).
   if (!profile) return <Redirect href="/onboarding" />;
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarActiveTintColor: ink.text,
+        tabBarInactiveTintColor: ink.faint,
         tabBarStyle: {
-          backgroundColor: colors.surface,
-          borderTopColor: colors.border,
+          backgroundColor: ink.bg,
+          borderTopColor: ink.border,
           borderTopWidth: 1,
           height: 68 + insets.bottom,
           paddingTop: 8,
@@ -75,6 +68,27 @@ export default function TabLayout() {
   );
 }
 
+/** Espera entre o login e o app: preto e branco, como o login e o onboarding. */
+function Loading({ message }: { message?: string }) {
+  return (
+    <View style={styles.loading}>
+      <StatusBar style="light" />
+      {message ? (
+        <>
+          <Text style={styles.logo}>movi.</Text>
+          <View style={styles.status}>
+            <ActivityIndicator color={ink.text} />
+            <Text style={styles.message}>{message}</Text>
+          </View>
+        </>
+      ) : null}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md, backgroundColor: colors.background },
+  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 28, backgroundColor: ink.bg },
+  logo: { fontFamily: fonts.black, fontSize: 48, letterSpacing: -1.8, color: ink.text, includeFontPadding: false },
+  status: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  message: { fontFamily: fonts.medium, fontSize: 14, color: ink.muted },
 });

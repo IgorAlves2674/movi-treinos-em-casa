@@ -35,6 +35,7 @@ export const SYNCED_TABLES = [
     name: 'profiles',
     columns: [
       'name',
+      'birth_date',
       'age',
       'height_cm',
       'sex',
@@ -124,6 +125,9 @@ export type Sex = 'feminino' | 'masculino' | 'nao_informado';
 /** Perfil como fica no SQLite (booleanos 0/1, `equipment` em texto JSON). */
 export type ProfileRow = BaseRow & {
   name: string;
+  /** AAAA-MM-DD. Vazio em perfis criados antes da data de nascimento. */
+  birth_date: string | null;
+  /** Idade no dia do cadastro/edição (use `profileAge`, que calcula pela data). */
   age: number;
   height_cm: number;
   sex: Sex | null;

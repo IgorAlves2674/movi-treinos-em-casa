@@ -16,7 +16,7 @@ const ITEM = 58;
 const VISIBLE = 5; // linhas visíveis: a do meio é a escolhida
 
 /**
- * Roleta de números (idade, peso, altura): arrasta para cima e para baixo e o
+ * Roleta de números (data de nascimento, peso, altura): arrasta para cima e para baixo e o
  * número do meio fica grande. Vibra de leve a cada número.
  */
 export function Wheel({
@@ -24,19 +24,22 @@ export function Wheel({
   max,
   value,
   onChange,
-  unit,
+  unit = '',
   label,
   size = 'large',
+  format = String,
 }: {
   min: number;
   max: number;
   value: number;
   onChange: (n: number) => void;
-  unit: string;
-  /** Nome lido pelo leitor de tela (ex.: "Idade"). */
+  unit?: string;
+  /** Nome lido pelo leitor de tela (ex.: "Peso"). */
   label: string;
-  /** 'small' para duas roletas lado a lado. */
-  size?: 'large' | 'small';
+  /** 'small' para duas roletas lado a lado; 'tiny' para três. */
+  size?: 'large' | 'small' | 'tiny';
+  /** Texto de cada item (ex.: 3 -> "mar"). */
+  format?: (n: number) => string;
 }) {
   const values = useMemo(() => Array.from({ length: max - min + 1 }, (_, i) => min + i), [min, max]);
   // Posição inicial fixa: calcular a cada render fazia a roleta ser puxada de volta
@@ -66,7 +69,7 @@ export function Wheel({
     onChange(values[idx]);
   }, [idx, values, value, onChange]);
 
-  const big = size === 'large' ? 54 : 40;
+  const big = size === 'large' ? 54 : size === 'small' ? 40 : 30;
   const step = (n: number) => {
     const to = clamp(idx + n);
     listRef.current?.scrollToOffset({ offset: to * ITEM, animated: true });
@@ -79,7 +82,7 @@ export function Wheel({
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel={label}
-      accessibilityValue={{ text: `${value} ${unit}` }}
+      accessibilityValue={{ text: `${format(value)} ${unit}`.trim() }}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) => step(e.nativeEvent.actionName === 'increment' ? 1 : -1)}
     >
@@ -117,8 +120,8 @@ export function Wheel({
           });
           return (
             <Animated.View style={[styles.item, { opacity, transform: [{ scale }] }]}>
-              <Text style={[styles.number, { fontSize: big, lineHeight: big * 1.12 }]}>{item}</Text>
-              <Text style={styles.unit}>{unit}</Text>
+              <Text style={[styles.number, { fontSize: big, lineHeight: big * 1.12 }]}>{format(item)}</Text>
+              {unit ? <Text style={styles.unit}>{unit}</Text> : null}
             </Animated.View>
           );
         }}

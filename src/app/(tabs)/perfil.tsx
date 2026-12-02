@@ -11,6 +11,7 @@ import { fmt, strings } from '@/i18n';
 import { formatDecimal } from '@/lib/dates';
 import { deleteAccount } from '@/profile/deleteAccount';
 import { answersFromProfile, restOf, type Section } from '@/profile/edit';
+import { profileAge } from '@/profile/onboarding';
 import { resetProfileForTesting, useProfile } from '@/profile/useProfile';
 import { useAuth } from '@/sync/AuthProvider';
 import { signOut } from '@/sync/authActions';
@@ -39,7 +40,7 @@ export default function ProfileScreen() {
       <View style={{ gap: spacing.xs }}>
         <T variant="h1">{profile.name}</T>
         <T variant="body" color={colors.textSecondary}>
-          {fmt(s.summary, { age: profile.age, height: formatDecimal(profile.height_cm) })}
+          {fmt(s.summary, { age: profileAge(profile), height: formatDecimal(profile.height_cm) })}
         </T>
       </View>
 
@@ -238,6 +239,6 @@ const styles = StyleSheet.create({
   divider: { borderTopWidth: 1, borderTopColor: colors.border },
   pressed: { backgroundColor: colors.surfaceMuted },
   value: { maxWidth: '55%', textAlign: 'right', fontFamily: fonts.regular },
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'center', padding: spacing.xl },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'center', padding: spacing.xl },
   dialog: { gap: spacing.md, padding: spacing.xl, borderRadius: radius.xl },
 });

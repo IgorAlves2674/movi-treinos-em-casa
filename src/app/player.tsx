@@ -477,6 +477,6 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   bigTimer: { fontFamily: fonts.bold, fontSize: 56, color: colors.text, fontVariant: ['tabular-nums'] },
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'center', padding: spacing.xl },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'center', padding: spacing.xl },
   dialog: { gap: spacing.md, padding: spacing.xl },
 });

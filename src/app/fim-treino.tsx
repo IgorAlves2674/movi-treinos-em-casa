@@ -65,7 +65,7 @@ export default function FinishScreen() {
 
         {summary && summary.records.length > 0 && (
           <Card style={styles.records}>
-            <T variant="title">🏆 {s.records}</T>
+            <T variant="title">{s.records}</T>
             {summary.records.map((r) => (
               <View key={r.exerciseId} style={{ gap: 2 }}>
                 <T variant="label">{getExercicio(r.exerciseId)?.nome}</T>
@@ -115,5 +115,5 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', gap: spacing.sm },
   stat: { flex: 1, alignItems: 'center', gap: 2, paddingHorizontal: spacing.sm },
   statValue: { fontFamily: fonts.bold, fontSize: 22, color: colors.text },
-  records: { gap: spacing.md, borderColor: '#F3D9B5', backgroundColor: '#FFF8EC' },
+  records: { gap: spacing.md, borderLeftWidth: 3, borderLeftColor: colors.primary },
 });

@@ -5,7 +5,16 @@ import { T } from '@/components/ui';
 import type { Equipamento } from '@/content/exercises/types';
 import type { Goal, Level, Sex } from '@/db/tables';
 import { fmt, strings } from '@/i18n';
-import { inRange, isUnderage, LIMITS, parseNumber, type OnboardingAnswers } from '@/profile/onboarding';
+import {
+  inRange,
+  isBirthDateValid,
+  isUnderage,
+  isValidName,
+  LIMITS,
+  parseBirthDate,
+  parseNumber,
+  type OnboardingAnswers,
+} from '@/profile/onboarding';
 import { colors, spacing } from '@/theme';
 
 /**
@@ -32,7 +41,7 @@ export type StepProps = { a: OnboardingAnswers; set: SetAnswers };
 export function NameStep({ a, set, onSubmit }: StepProps & { onSubmit: () => void }) {
   return (
     <>
-      <Title title={s.name.title} subtitle={s.name.subtitle} />
+      <Title title={s.name.subtitle} />
       <Field
         label={s.name.label}
         value={a.name}
@@ -43,10 +52,17 @@ export function NameStep({ a, set, onSubmit }: StepProps & { onSubmit: () => voi
         maxLength={40}
         returnKeyType="next"
         onSubmitEditing={onSubmit}
+        error={a.name.trim() && !isValidName(a.name) ? s.name.invalid : null}
         autoFocus
       />
     </>
   );
+}
+
+/** Só dígitos, com as barras no lugar: "01021995" -> "01/02/1995". */
+function maskDate(text: string): string {
+  const n = text.replace(/\D/g, '').slice(0, 8);
+  return [n.slice(0, 2), n.slice(2, 4), n.slice(4)].filter(Boolean).join('/');
 }
 
 /** Mensagem de erro de um campo numérico (só depois que algo foi digitado). */
@@ -57,22 +73,27 @@ export function rangeError(text: string, range: readonly [number, number]): stri
 
 export function DataStep({ a, set, hideWeight = false }: StepProps & { hideWeight?: boolean }) {
   const d = s.data;
-  const ageError = isUnderage(a)
-    ? d.underage
-    : a.age.trim() && !Number.isInteger(parseNumber(a.age))
-      ? fmt(d.outOfRange, { min: LIMITS.age[0], max: LIMITS.age[1] })
-      : rangeError(a.age, LIMITS.age);
+  const done = a.birthDate.length === 10;
+  const birthError = !done
+    ? null
+    : !parseBirthDate(a.birthDate)
+      ? d.invalidDate
+      : isUnderage(a)
+        ? d.underage
+        : isBirthDateValid(a)
+          ? null
+          : d.invalidDate;
   return (
     <>
       <Title title={d.title} subtitle={d.subtitle} />
       <Field
-        label={d.age}
-        unit={d.ageUnit}
-        value={a.age}
-        onChangeText={(age) => set({ age })}
+        label={d.birthDate}
+        placeholder={d.birthDatePlaceholder}
+        value={a.birthDate}
+        onChangeText={(t) => set({ birthDate: maskDate(t) })}
         keyboardType="number-pad"
-        maxLength={3}
-        error={ageError}
+        maxLength={10}
+        error={birthError}
       />
       {!hideWeight && (
         <Field
@@ -95,19 +116,14 @@ export function DataStep({ a, set, hideWeight = false }: StepProps & { hideWeigh
         error={rangeError(a.height, LIMITS.height)}
       />
       <View style={{ gap: 6 }}>
-        <T variant="label">
-          {d.sex}{' '}
-          <T variant="caption" color={colors.textSecondary}>
-            ({s.optional})
-          </T>
-        </T>
+        <T variant="label">{d.sex}</T>
         <View style={styles.chips}>
           {(Object.keys(d.sexOptions) as Sex[]).map((sex) => (
             <Chip
               key={sex}
               label={d.sexOptions[sex]}
               selected={a.sex === sex}
-              onPress={() => set({ sex: a.sex === sex ? null : sex })}
+              onPress={() => set({ sex })}
             />
           ))}
         </View>

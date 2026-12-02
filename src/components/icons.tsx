@@ -98,7 +98,7 @@ export function ChevronRightIcon({ color = colors.textSecondary, size = 18 }: Ic
   );
 }
 
-export function PlayIcon({ color = colors.textOnDark, size = 18 }: IconProps) {
+export function PlayIcon({ color = colors.onPrimary, size = 18 }: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24">
       <Path d="M8 5.5v13l11-6.5z" fill={color} />
@@ -121,7 +121,7 @@ export function ChevronLeftIcon({ color = colors.text, size = 22 }: IconProps) {
   );
 }
 
-export function CheckIcon({ color = colors.textOnDark, size = 16 }: IconProps) {
+export function CheckIcon({ color = colors.onPrimary, size = 16 }: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24">
       <Path

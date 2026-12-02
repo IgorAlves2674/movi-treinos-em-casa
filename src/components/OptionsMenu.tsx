@@ -4,7 +4,7 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { strings } from '@/i18n';
-import { colors, radius, spacing } from '@/theme';
+import { ink, radius, spacing } from '@/theme';
 
 import { MoreIcon } from './icons';
 import { T } from './ui';
@@ -30,7 +30,7 @@ export function OptionsMenu() {
         onPress={() => setOpen(true)}
         style={({ pressed }) => [styles.button, { opacity: pressed ? 0.7 : 1 }]}
       >
-        <MoreIcon />
+        <MoreIcon color={ink.text} />
       </Pressable>
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
@@ -51,10 +51,12 @@ export function OptionsMenu() {
                 style={({ pressed }) => [
                   styles.item,
                   i > 0 && styles.itemDivider,
-                  pressed && { backgroundColor: colors.surfaceMuted },
+                  pressed && { backgroundColor: ink.cardActive },
                 ]}
               >
-                <T variant="title">{item.label}</T>
+                <T variant="title" color={ink.text}>
+                  {item.label}
+                </T>
               </Pressable>
             ))}
           </View>
@@ -69,28 +71,26 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    borderWidth: 1,
-    borderColor: colors.borderStrong,
-    backgroundColor: colors.surface,
+    backgroundColor: ink.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  backdrop: { flex: 1, backgroundColor: 'rgba(22,24,26,0.25)' },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' },
   menu: {
     position: 'absolute',
     right: spacing.xl,
     minWidth: 240,
-    backgroundColor: colors.surface,
+    backgroundColor: ink.card,
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: ink.border,
     overflow: 'hidden',
     shadowColor: '#000',
-    shadowOpacity: 0.12,
+    shadowOpacity: 0.5,
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 6 },
     elevation: 6,
   },
   item: { paddingVertical: 14, paddingHorizontal: spacing.lg },
-  itemDivider: { borderTopWidth: 1, borderTopColor: colors.border },
+  itemDivider: { borderTopWidth: 1, borderTopColor: ink.border },
 });

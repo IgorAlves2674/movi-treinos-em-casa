@@ -55,12 +55,12 @@ export function PrimaryButton({
       {...rest}
       style={({ pressed }) => [
         styles.primaryButton,
-        { opacity: rest.disabled ? 0.5 : pressed ? 0.85 : 1 },
+        rest.disabled ? styles.primaryOff : { opacity: pressed ? 0.85 : 1 },
         style,
       ]}
     >
       {icon}
-      <Text style={[type.button, { color: colors.textOnDark }]}>{label}</Text>
+      <Text style={[type.button, { color: rest.disabled ? colors.borderStrong : colors.onPrimary }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -99,16 +99,17 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     height: 52,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     backgroundColor: colors.primary,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
   },
+  primaryOff: { backgroundColor: colors.surface },
   secondaryButton: {
     height: 44,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.primary,
     alignItems: 'center',

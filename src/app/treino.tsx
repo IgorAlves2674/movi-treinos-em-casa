@@ -237,5 +237,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  warning: { borderColor: '#F3D9B5', backgroundColor: '#FFF8EC' },
+  warning: { borderLeftWidth: 3, borderLeftColor: colors.primary },
 });

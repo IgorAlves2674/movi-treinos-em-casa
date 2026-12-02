@@ -36,7 +36,7 @@ export function ViewSelector({
             onPress={() => onChange(v)}
             style={[styles.button, on && styles.buttonOn]}
           >
-            <T variant="label" style={styles.label} color={on ? colors.textOnDark : colors.textSecondary}>
+            <T variant="label" style={styles.label} color={on ? colors.onPrimary : colors.textSecondary}>
               {strings.figure.views[v]}
             </T>
           </Pressable>
