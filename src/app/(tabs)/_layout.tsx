@@ -3,7 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ChartIcon, DumbbellIcon, HomeIcon, PersonIcon } from '@/components/icons';
+import { BoltIcon, ChartIcon, DumbbellIcon, HomeIcon, PersonIcon } from '@/components/icons';
 import { strings } from '@/i18n';
 import { useProfile } from '@/profile/useProfile';
 import { useSync } from '@/sync/SyncProvider';
@@ -48,6 +48,13 @@ export default function TabLayout() {
         options={{
           title: strings.tabs.workouts,
           tabBarIcon: ({ color }) => <DumbbellIcon color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="avulso"
+        options={{
+          title: strings.tabs.custom,
+          tabBarIcon: ({ color }) => <BoltIcon color={color} />,
         }}
       />
       <Tabs.Screen

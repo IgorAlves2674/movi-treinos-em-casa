@@ -9,23 +9,14 @@ import { InfoIcon, SwapIcon } from '@/components/icons';
 import { Card, PrimaryButton, Screen, SecondaryButton, T } from '@/components/ui';
 import { getExercicio } from '@/content/exercises';
 import { fmt, strings } from '@/i18n';
-import { formatDecimal } from '@/lib/dates';
 import { useProfile } from '@/profile/useProfile';
 import { colors, fonts, radius, spacing } from '@/theme';
 import { setDraft, useDraft } from '@/workout/draft';
 import { prepareWorkout } from '@/workout/plan';
 import { startSession } from '@/workout/session';
 import { generatorProfile } from '@/workout/fromProfile';
-import {
-  blockSeconds,
-  canSwap,
-  generateWorkout,
-  mainExerciseIds,
-  setsOf,
-  swapExercise,
-  type WorkoutBlock,
-  type WorkoutItem,
-} from '@/workout/generator';
+import { canSwap, generateWorkout, mainExerciseIds, swapExercise, type WorkoutBlock } from '@/workout/generator';
+import { blockHeader, prescriptionText } from '@/workout/labels';
 
 const s = strings.workout;
 
@@ -37,7 +28,12 @@ export default function WorkoutListScreen() {
   const router = useRouter();
   const [starting, setStarting] = useState(false);
   const [infoId, setInfoId] = useState<string | null>(null);
-  const gp = useMemo(() => (profile ? generatorProfile(profile) : null), [profile]);
+  // No avulso, trocar e gerar outro usam os equipamentos escolhidos para hoje.
+  const dayEquipment = draft?.equipment;
+  const gp = useMemo(
+    () => (profile ? { ...generatorProfile(profile), ...(dayEquipment ? { equipment: dayEquipment } : {}) } : null),
+    [profile, dayEquipment],
+  );
 
   if (!draft || !gp) {
     return (
@@ -51,7 +47,7 @@ export default function WorkoutListScreen() {
       </Screen>
     );
   }
-  const { workout, minutes, kind, plan } = draft;
+  const { workout, minutes, kind, plan, blocked } = draft;
   const mainCount = workout.blocks
     .filter((b) => b.kind === 'sets' || b.kind === 'circuit')
     .reduce((n, b) => n + b.items.length, 0);
@@ -85,9 +81,16 @@ export default function WorkoutListScreen() {
       ))}
 
       <View style={{ gap: spacing.sm }}>
+        {blocked && (
+          <Card style={styles.warning}>
+            <T variant="body" style={{ lineHeight: 20 }}>
+              {blocked}
+            </T>
+          </Card>
+        )}
         <PrimaryButton
           label={s.start}
-          disabled={starting}
+          disabled={starting || !!blocked}
           onPress={async () => {
             setStarting(true);
             try {
@@ -112,35 +115,6 @@ export default function WorkoutListScreen() {
       <ExerciseInfoModal exerciseId={infoId} onClose={() => setInfoId(null)} />
     </Screen>
   );
-}
-
-function blockHeader(b: WorkoutBlock): { title: string; hint: string } {
-  switch (b.kind) {
-    case 'warmup':
-      return { title: s.warmup, hint: fmt(s.warmupHint, { minutes: Math.round(blockSeconds(b) / 60) }) };
-    case 'cooldown':
-      return { title: s.cooldown, hint: s.cooldownHint };
-    case 'sets':
-      return { title: s.sets, hint: fmt(s.setsHint, { sets: b.sets, rest: b.restBetweenSetsS }) };
-    case 'circuit':
-      return {
-        title: s.circuit,
-        hint: fmt(b.restBetweenExercisesS > 0 ? s.circuitHint : s.circuitHintNoRest, {
-          rounds: b.rounds,
-          restEx: b.restBetweenExercisesS,
-          restRound: b.restBetweenRoundsS,
-        }),
-      };
-  }
-}
-
-function prescriptionText(it: WorkoutItem, block: WorkoutBlock): string {
-  const p = it.prescription;
-  let text = p.kind === 'reps' ? fmt(s.reps, { min: p.min, max: p.max }) : fmt(s.seconds, { s: p.seconds });
-  if (p.perSide) text += s.perSide;
-  if (block.kind === 'sets' && it.extraSets) text += fmt(s.extraSets, { n: setsOf(block, it) });
-  if (p.kind === 'reps' && p.loadKg) text += fmt(s.load, { kg: formatDecimal(p.loadKg) });
-  return text;
 }
 
 function BlockCard({

@@ -53,9 +53,6 @@ export const EQUIPAMENTOS = [
   'elastico_alca',
   'miniband',
   'corda',
-  'esteira',
-  'bicicleta',
-  'eliptico',
 ] as const;
 /** Sempre disponíveis, sem perguntar: peso corporal, chão/tapete, parede, cadeira. */
 export const EQUIPAMENTOS_SEMPRE_DISPONIVEIS = ['cadeira', 'parede'] as const;

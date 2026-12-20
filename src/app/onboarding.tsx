@@ -342,21 +342,41 @@ function BirthScreen({ a, set, n }: Props) {
 
 function BodyScreen({ a, set, n }: Props) {
   const d = s.data;
+  // Peso em duas roletas: quilos e a casa depois da vírgula (ex.: 70 | ,5 kg).
+  const w = parseNumber(a.weight) ?? 70;
+  const kg = Math.floor(w);
+  const tenth = Math.round((w - kg) * 10) % 10;
+  const setWeight = (k: number, t: number) => set({ weight: t ? `${k},${t}` : String(k) });
   return (
     <>
       <Heading number={n} title={s.body.title} subtitle={s.body.subtitle} />
       <View style={[styles.wheelArea, { flexDirection: 'row' }]}>
         <View style={styles.wheelCol}>
           <Overline>{d.weight}</Overline>
-          <Wheel
-            size="small"
-            label={d.weight}
-            unit={d.weightUnit}
-            min={LIMITS.weight[0]}
-            max={LIMITS.weight[1]}
-            value={Math.round(parseNumber(a.weight) ?? 70)}
-            onChange={(v) => set({ weight: String(v) })}
-          />
+          <View style={styles.weightRow}>
+            <View style={{ flex: 1.2 }}>
+              <Wheel
+                size="small"
+                label={d.weight}
+                min={LIMITS.weight[0]}
+                max={LIMITS.weight[1] - 1}
+                value={kg}
+                onChange={(v) => setWeight(v, tenth)}
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Wheel
+                size="small"
+                label={d.weightDecimal}
+                unit={d.weightUnit}
+                min={0}
+                max={9}
+                value={tenth}
+                format={(t) => `,${t}`}
+                onChange={(t) => setWeight(kg, t)}
+              />
+            </View>
+          </View>
         </View>
         <View style={styles.wheelCol}>
           <Overline>{d.height}</Overline>
@@ -508,7 +528,7 @@ const EQUIPMENT_GROUPS: { key: keyof typeof s.equipment.categories; items: Equip
   { key: 'pesos', items: ['halteres', 'barra_anilhas', 'kettlebell', 'caneleira'] },
   { key: 'barras', items: ['barra_fixa', 'step'] },
   { key: 'elasticos', items: ['elastico_alca', 'miniband'] },
-  { key: 'cardio', items: ['corda', 'esteira', 'bicicleta', 'eliptico'] },
+  { key: 'cardio', items: ['corda'] },
 ];
 
 function EquipmentScreen({ a, set, n }: Props) {
@@ -599,6 +619,7 @@ const styles = StyleSheet.create({
   barLabel: { flex: 1, textAlign: 'center', fontFamily: fonts.semibold, fontSize: 12, color: ink.faint },
   wheelArea: { flex: 1, justifyContent: 'center' },
   ageLine: { fontFamily: fonts.semibold, fontSize: 15, color: ink.muted, textAlign: 'center', marginBottom: 12 },
+  weightRow: { flexDirection: 'row', alignSelf: 'stretch' },
   wheelCol: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8 },
   daysCard: {
     flexDirection: 'row',

@@ -113,7 +113,12 @@ function chainOf(e: Exercicio): string[] {
 const canUse = (e: Exercicio | undefined, p: GeneratorProfile): e is Exercicio =>
   !!e && isAllowed(e, { ...p, level: 'avancado' });
 
-/** Variação em que a pessoa está nesta família (a mais recente feita), se for outra. */
+/**
+ * Variação em que a pessoa está nesta família (a mais recente feita), mas só se for
+ * MAIS DIFÍCIL que a sorteada: quem já subiu (ex.: flexão no joelho → flexão) não
+ * volta para trás. Nunca troca por uma mais fácil: antes, ter feito uma vez a
+ * flexão na parede fazia toda flexão sorteada virar flexão na parede.
+ */
 function currentVariation(e: Exercicio, history: History, p: GeneratorProfile): Exercicio {
   let best: { e: Exercicio; at: string } | null = null;
   for (const id of chainOf(e)) {
@@ -121,7 +126,7 @@ function currentVariation(e: Exercicio, history: History, p: GeneratorProfile): 
     const x = getExercicio(id);
     if (at && canUse(x, p) && (!best || at > best.at)) best = { e: x, at };
   }
-  return best?.e ?? e;
+  return best && best.e.nivel > e.nivel ? best.e : e;
 }
 
 // ---------------------------------------------------------------- metas

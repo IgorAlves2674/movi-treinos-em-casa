@@ -63,11 +63,11 @@ gatilho `movi_before_write`, RLS e políticas) + registro em `src/db/tables.ts`.
   `index.ts` junta. Cada um traz a animação do boneco: 2 a 4 poses-chave com os ângulos das
   articulações e o ponto preso no chão (convenções em `src/figure/types.ts`: inclui `roll`
   para deitar de lado e `twist` para girar o tronco). Movimentos que não cabem em poses-chave
-  (pular corda, escalador, círculos com os braços, esteira, bicicleta, elíptico) são funções em `src/figure/motion.ts`.
+  (pular corda, escalador, círculos com os braços) são funções em `src/figure/motion.ts`.
 - Equipamentos desenhados: colchonete, cadeira (pode mudar de lugar e virar), parede, halteres
   corda, halteres (um em cada mão, só na direita ou um segurado com as duas), barra com
-  anilhas, kettlebell, elástico com alças, miniband, barra fixa (alta ou baixa, com apoios),
-  esteira, bicicleta ergométrica e elíptico.
+  anilhas, kettlebell, elástico com alças, miniband e barra fixa (alta ou baixa, com apoios).
+  Cardio com aparelho (esteira, bicicleta, elíptico) saiu do app em 02/12/2026.
 - `npm run check:content` confere ids, variações, equipamentos, vistas e se o boneco não
   atravessa o chão.
 - Os arquivos `peso_corporal.json`, `halteres.json`, `barra_kettlebell_elastico.json` e `cardio_equipamento.json` são gerados por `scripts/autoria/*.ts`

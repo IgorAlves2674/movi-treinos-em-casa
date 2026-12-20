@@ -29,7 +29,7 @@ function seeded(seed: number) {
 const LEVELS: Level[] = ['iniciante', 'intermediario', 'avancado'];
 const GOALS: Goal[] = ['emagrecer', 'forca', 'condicionamento', 'manter'];
 const MINUTES = [15, 30, 45, 60] as const;
-const KITS: Equipamento[][] = [[], ['halteres'], ['halteres', 'barra_fixa', 'elastico_alca'], ['barra_anilhas', 'kettlebell', 'corda', 'esteira']];
+const KITS: Equipamento[][] = [[], ['halteres'], ['halteres', 'barra_fixa', 'elastico_alca'], ['barra_anilhas', 'kettlebell', 'corda']];
 // Vários sorteios por perfil para pegar mais combinações de vagas.
 const REPEATS = 12;
 
@@ -49,6 +49,12 @@ function check(w: Workout, p: GeneratorProfile, label: string) {
       if (!hasEquipment(e, p.equipment)) err(`${e.id} sem equipamento`);
       if (!respectsRestrictions(e, p)) err(`${e.id} desrespeita restrição`);
     }
+    const cardio = b.items.filter((i) => getExercicio(i.exerciseId)?.padrao_movimento === 'cardio');
+    if (b.kind === 'sets' && cardio.length > 0) err('cardio nas séries (só no circuito)');
+    if (p.goal === 'forca' && (b.kind === 'sets' || b.kind === 'circuit') && cardio.length > 0) err(`cardio no objetivo força: ${cardio.map((c) => c.slot + '=' + c.exerciseId).join(',')}`);
+    for (const i of b.items)
+      if (getExercicio(i.exerciseId)?.equipamentos.some((op) => op.some((x) => ['esteira', 'bicicleta', 'eliptico'].includes(x))))
+        err(`cardio com aparelho: ${i.exerciseId}`);
     if (b.kind === 'circuit' && (b.items.length < 2 || b.items.length > 5)) err(`circuito com ${b.items.length} exercícios`);
     if (b.kind === 'cooldown' && (b.items.length < 4 || b.items.length > 6)) err(`${b.items.length} alongamentos`);
     if (b.kind === 'warmup' && b.items.length < 3) err('aquecimento curto');

@@ -1,16 +1,26 @@
-import type { Equipamento } from '@/content/exercises/types';
+import { EQUIPAMENTOS, EQUIPAMENTOS_SEMPRE_DISPONIVEIS, type Equipamento } from '@/content/exercises/types';
 import type { ProfileRow } from '@/db/tables';
 
 import type { GeneratorProfile } from './generator';
 
+const KNOWN = new Set<string>([...EQUIPAMENTOS, ...EQUIPAMENTOS_SEMPRE_DISPONIVEIS]);
+
+/**
+ * Equipamentos guardados (texto JSON), só os que o app ainda tem. Perfis antigos
+ * podem ter esteira, bicicleta ou elíptico, que saíram do app.
+ */
+export function parseEquipment(text: string | null | undefined): Equipamento[] {
+  try {
+    const list = JSON.parse(text ?? '[]') as unknown;
+    return Array.isArray(list) ? (list.filter((x) => typeof x === 'string' && KNOWN.has(x)) as Equipamento[]) : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Converte o perfil salvo (SQLite) no que o gerador precisa. */
 export function generatorProfile(p: ProfileRow): GeneratorProfile {
-  let equipment: Equipamento[] = [];
-  try {
-    equipment = JSON.parse(p.equipment) as Equipamento[];
-  } catch {
-    equipment = [];
-  }
+  const equipment = parseEquipment(p.equipment);
   return {
     level: p.level,
     goal: p.goal,

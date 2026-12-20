@@ -91,6 +91,7 @@ function AppStack() {
         <Stack.Screen name="treino" />
         <Stack.Screen name="registrar-peso" />
         <Stack.Screen name="teste-mensal" />
+        <Stack.Screen name="atividade" />
         <Stack.Screen name="editar-perfil" />
         <Stack.Screen name="biblioteca" />
         <Stack.Screen name="configuracoes" />

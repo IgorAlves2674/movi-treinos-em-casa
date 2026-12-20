@@ -7,6 +7,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 
 import type { Equipamento } from '@/content/exercises/types';
 import { updateRow } from '@/db/repository';
+import { parseEquipment } from '@/workout/fromProfile';
 import type { ProfileRow } from '@/db/tables';
 import { REST, type RestTimes } from '@/workout/generator';
 
@@ -34,12 +35,7 @@ const numText = (n: number | null) => (n === null ? '' : String(n).replace('.', 
 
 /** Respostas a partir do perfil salvo (o peso fica na Evolução, não aqui). */
 export function answersFromProfile(p: ProfileRow): OnboardingAnswers {
-  let equipment: Equipamento[] = [];
-  try {
-    equipment = JSON.parse(p.equipment) as Equipamento[];
-  } catch {
-    equipment = [];
-  }
+  const equipment = parseEquipment(p.equipment);
   return {
     ...EMPTY_ANSWERS,
     name: p.name,

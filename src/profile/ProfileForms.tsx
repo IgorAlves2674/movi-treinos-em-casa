@@ -227,7 +227,7 @@ const EQUIPMENT_GROUPS: { key: keyof typeof s.equipment.categories; items: Equip
   { key: 'pesos', items: ['halteres', 'barra_anilhas', 'kettlebell', 'caneleira'] },
   { key: 'barras', items: ['barra_fixa', 'step'] },
   { key: 'elasticos', items: ['elastico_alca', 'miniband'] },
-  { key: 'cardio', items: ['corda', 'esteira', 'bicicleta', 'eliptico'] },
+  { key: 'cardio', items: ['corda'] },
 ];
 
 export function EquipmentStep({ a, set }: StepProps) {

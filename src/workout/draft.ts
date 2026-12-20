@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
+import type { Equipamento } from '@/content/exercises/types';
+
 import type { GeneratorProfile, Workout } from './generator';
 
 /**
@@ -12,7 +14,11 @@ export type Draft = {
   /** Treino do plano semanal ou avulso (vai para o histórico). */
   kind: 'avulso' | 'plano';
   /** Treino do plano: qual da semana (1..total). */
-  plan?: { n: number; total: number };
+  plan?: { week: number; n: number; total: number };
+  /** Avulso: equipamentos escolhidos para hoje (senão, os do perfil). */
+  equipment?: Equipamento[];
+  /** Treino do plano que só dá para ver agora (ex.: já treinou hoje): o motivo aparece no lugar de começar. */
+  blocked?: string;
 };
 let current: Draft | null = null;
 const listeners = new Set<() => void>();

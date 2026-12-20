@@ -84,7 +84,9 @@ export type Workout = {
 
 // ---------------------------------------------------------------- vagas
 
-const main = (e: Exercicio) => e.padrao_movimento !== 'mobilidade' && e.padrao_movimento !== 'alongamento';
+// Exercício de força: sem mobilidade, alongamento e cardio (o cardio só entra pela vaga de cardio).
+const main = (e: Exercicio) =>
+  e.padrao_movimento !== 'mobilidade' && e.padrao_movimento !== 'alongamento' && e.padrao_movimento !== 'cardio';
 const principal = (...m: Musculo[]) => (e: Exercicio) => main(e) && m.includes(e.musculo_principal);
 
 /** Cada vaga diz que exercícios podem ocupá-la. */
@@ -371,9 +373,11 @@ function shuffle<T>(items: readonly T[], rng: Rng): T[] {
  * pernas e empurrar sempre primeiro, depois os outros padrões base e os extras.
  * Treino curto pega só o começo da lista; treino longo, mais extras.
  */
-function slotOrder(rng: Rng): Slot[] {
+function slotOrder(rng: Rng, goal: Goal): Slot[] {
+  // Objetivo força: sem cardio (o treino fica todo para força e músculo).
+  const keep = (s: Slot) => goal !== 'forca' || s !== 'cardio';
   const [pernas, empurrar, ...rest] = BASE_SLOTS;
-  return [pernas, empurrar, ...shuffle(rest, rng), ...shuffle(EXTRA_SLOTS, rng)];
+  return [pernas, empurrar, ...shuffle(rest.filter(keep), rng), ...shuffle(EXTRA_SLOTS.filter(keep), rng)];
 }
 
 function fillSlots(
@@ -427,8 +431,12 @@ export function restFor(p: Pick<GeneratorProfile, 'level' | 'rest'>): RestTimes 
   };
 }
 
-function shape(items: WorkoutItem[], p: GeneratorProfile): WorkoutBlock[] {
+function shape(all: WorkoutItem[], p: GeneratorProfile): WorkoutBlock[] {
   const rest = restFor(p);
+  // Cardio só no circuito (seguido, sem descanso longo), nunca nas séries: vai para o fim da lista.
+  const isCardio = (it: WorkoutItem) => getExercicio(it.exerciseId)?.padrao_movimento === 'cardio';
+  const cardioCount = all.filter(isCardio).length;
+  const items = [...all.filter((it) => !isCardio(it)), ...all.filter(isCardio)];
   const sets = (its: WorkoutItem[]): WorkoutBlock => ({
     kind: 'sets',
     sets: SETS[p.level],
@@ -458,8 +466,10 @@ function shape(items: WorkoutItem[], p: GeneratorProfile): WorkoutBlock[] {
   if (p.goal === 'forca') nSets = n <= 3 ? n : n - Math.min(3, Math.max(2, Math.round(n * 0.3)));
   else if (p.goal === 'manter') nSets = Math.ceil(n / 2);
   else nSets = n <= 3 ? 1 : Math.min(2, n - 3);
-  // Circuito precisa de pelo menos 2 exercícios; um só vai para as séries.
-  if (n - nSets === 1) nSets = n;
+  // Com cardio, o circuito existe sempre e tem pelo menos 2 exercícios (o cardio e mais um).
+  if (cardioCount > 0) nSets = Math.max(0, Math.min(nSets, n - 2));
+  // Sem cardio: circuito precisa de pelo menos 2 exercícios; um só vai para as séries.
+  else if (n - nSets === 1) nSets = n;
   const blocks: WorkoutBlock[] = [];
   if (nSets > 0) blocks.push(sets(items.slice(0, nSets)));
   if (n > nSets) {
@@ -468,6 +478,19 @@ function shape(items: WorkoutItem[], p: GeneratorProfile): WorkoutBlock[] {
     blocks.push(...circuits(items.slice(nSets), rounds));
   }
   return blocks;
+}
+
+/** Vagas dos exercícios grandes (vários músculos), que vão primeiro para as séries. */
+const BIG_SLOTS = new Set<string>(['pernas', 'agachar', 'quadril', 'empurrar', 'puxar']);
+
+/**
+ * Ordem para dividir em séries e circuito: os grandes primeiro, mas sorteados entre
+ * si. Antes, pernas e empurrar vinham sempre na frente, e as séries eram sempre
+ * "um de pernas + um de empurrar".
+ */
+function mixForSets(items: WorkoutItem[], rng: Rng): WorkoutItem[] {
+  const mixed = shuffle(items, rng);
+  return [...mixed.filter((i) => BIG_SLOTS.has(i.slot)), ...mixed.filter((i) => !BIG_SLOTS.has(i.slot))];
 }
 
 function sortBlocks(blocks: WorkoutBlock[]): WorkoutBlock[] {
@@ -519,7 +542,7 @@ export function generateWorkout(p: GeneratorProfile, opts: { avoidIds?: readonly
   const rng = opts.rng ?? Math.random;
   const avoid = new Set(opts.avoidIds ?? []);
   const warnings = new Set<WorkoutWarning>();
-  const order = slotOrder(rng);
+  const order = slotOrder(rng, p.goal);
 
   // Ajuste ao tempo (spec 7.2, passo 6): começa pelo número padrão e tira/põe exercícios.
   const target = p.minutes;
@@ -528,7 +551,7 @@ export function generateWorkout(p: GeneratorProfile, opts: { avoidIds?: readonly
   for (let attempt = 0; attempt < 6; attempt++) {
     const w = new Set<WorkoutWarning>();
     const mainItems = fillSlots(order.slice(0, count), p, avoid, rng, w);
-    const workout = assemble(mainItems, p, w);
+    const workout = assemble(mixForSets(mainItems, rng), p, w);
     if (!best || Math.abs(workout.estimatedMinutes - target) < Math.abs(best.estimatedMinutes - target)) best = workout;
     const diff = workout.estimatedMinutes - target;
     if (Math.abs(diff) <= Math.max(3, target * 0.12)) break;
